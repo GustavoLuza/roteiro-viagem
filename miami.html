@@ -8,57 +8,57 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark light;--bg:light-dark(#f7f2f9,#0b0714);--ink:light-dark(#170f24,#f4efff);--mute:light-dark(#5f5273,#a99bc4);--line:light-dark(#e5d8f0,#2c1f47);--card:light-dark(#ffffff,#151024);--soft:light-dark(#f2eaf8,#1f1736);--sh:light-dark(0 2px 12px #2b093814,0 6px 24px #00000055);--c:#ff2e93;--c2:#00e5ff;--pk:#00d2b4;--cur:#ff9e00}
+:root{color-scheme:dark light;--bg:light-dark(#fdf6f8,#160d24);--ink:light-dark(#2a1438,#fff7f2);--mute:light-dark(#6d4f7d,#c9b0d9);--line:light-dark(#efdbe6,#37214f);--card:light-dark(#ffffff,#221436);--soft:light-dark(#f9ebf2,#2d1b46);--sh:light-dark(0 2px 14px #3a1f4d14,0 8px 26px #0b051466);--c:#e85a8a;--c2:#2bb5a8;--sun:#ffaf7a;--pk:#2bb5a8;--cur:#ffb36b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px}
-body{margin:0;background:var(--bg);background-image:radial-gradient(circle at 15% 0%,color-mix(in srgb,var(--c) 14%,transparent),transparent 42%),radial-gradient(circle at 85% 10%,color-mix(in srgb,var(--c2) 12%,transparent),transparent 38%);color:var(--ink);font:500 16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);background-image:radial-gradient(circle at 12% 0%,color-mix(in srgb,#e06d7a 18%,transparent),transparent 46%),radial-gradient(circle at 88% 8%,color-mix(in srgb,#ffaf7a 16%,transparent),transparent 42%),radial-gradient(circle at 50% 100%,color-mix(in srgb,#6b4984 18%,transparent),transparent 50%);color:var(--ink);font:500 16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 svg{display:block}
 .wrap{max-width:980px;margin:0 auto;padding:0 max(16px,4vw)}
 .hero{padding:clamp(20px,4vw,38px) 0 18px}
 .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.vi-tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:linear-gradient(90deg,var(--c),#ff7b00);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;box-shadow:0 0 16px color-mix(in srgb,var(--c) 45%,transparent)}
-.hero h1{margin:0;font-family:"Bebas Neue","Plus Jakarta Sans",sans-serif;font-size:clamp(40px,7.5vw,64px);font-weight:400;line-height:.95;letter-spacing:.03em;background:linear-gradient(90deg,var(--ink) 15%,var(--c) 60%,var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.vi-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:linear-gradient(90deg,#8b5a8c,#e06d7a,#ffaf7a);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;box-shadow:0 4px 14px #e06d7a40}
+.hero h1{margin:0;font-family:"Bebas Neue","Plus Jakarta Sans",sans-serif;font-size:clamp(42px,7.5vw,66px);font-weight:400;line-height:.95;letter-spacing:.03em;background:linear-gradient(90deg,var(--ink) 10%,#e85a8a 55%,#ffaf7a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{margin:8px 0 0;color:var(--mute);font-size:15.5px;max-width:62ch}
 .theme-btn{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:var(--sh)}
-.banner{margin-top:18px;position:relative;overflow:hidden;padding:22px 22px 26px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#240046 0%,#7b2cbf 35%,#ff2e93 72%,#ff9e00 100%);box-shadow:0 10px 30px #ff2e9328;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border:1px solid #ffffff29}
-.banner .sky{position:absolute;inset:auto 0 0 0;width:100%;height:78px;pointer-events:none;opacity:.35}
-.banner>*:not(.sky){position:relative;z-index:1}
+.banner{margin-top:18px;position:relative;overflow:hidden;padding:22px 22px 28px;border-radius:22px;color:#fff;background:linear-gradient(165deg,#5a3d7a 0%,#a8577e 34%,#e6787e 64%,#ffba82 100%);box-shadow:0 12px 32px #a8577e38;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border:1px solid #ffffff38}
+.banner .sky{position:absolute;inset:auto 0 0 0;width:100%;height:86px;pointer-events:none;opacity:.42}
+.banner>*:not(.sky){position:relative;z-index:1;text-shadow:0 1px 8px #2a143855}
 .banner b{font-family:"Bebas Neue","Plus Jakarta Sans",sans-serif;font-size:28px;letter-spacing:.04em;line-height:1;display:block}
-.banner span{font-size:14px;opacity:.95}
-.live-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:#0b071470;border:1px solid #ffffff38;backdrop-filter:blur(8px);font-size:13.5px;font-weight:700;white-space:nowrap}
+.banner span{font-size:14px;opacity:.96}
+.live-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:#2a143866;border:1px solid #ffffff44;backdrop-filter:blur(8px);font-size:13.5px;font-weight:700;white-space:nowrap}
 .rt{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
 .rt a,.rt button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:700 13.5px/1.2 "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:border-color .15s}
 .rt a:hover,.rt button:hover{border-color:var(--c)}
-.rt button[aria-pressed="true"]{background:linear-gradient(135deg,var(--c),#9d4edd);border-color:transparent;color:#fff;box-shadow:0 0 14px color-mix(in srgb,var(--c) 45%,transparent)}
+.rt button[aria-pressed="true"]{background:linear-gradient(135deg,#e85a8a,#a8577e);border-color:transparent;color:#fff;box-shadow:0 4px 14px #e85a8a44}
 .prog{font-size:14px;font-weight:700;color:var(--mute);margin-left:auto;align-self:center}
 .list{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-bottom:28px}
 .pt{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:16px 18px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px 14px;position:relative;transition:opacity .2s,border-color .2s}
 .pt:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
 .pt.done{opacity:.55}
 .pt.done h2{text-decoration:line-through}
-.letter{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:"Bebas Neue","Plus Jakarta Sans",sans-serif;font-size:26px;letter-spacing:.03em;color:#fff;background:linear-gradient(150deg,var(--c),#ff7b00);box-shadow:0 4px 14px color-mix(in srgb,var(--c) 35%,transparent)}
+.letter{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:"Bebas Neue","Plus Jakarta Sans",sans-serif;font-size:26px;letter-spacing:.03em;color:#fff;background:linear-gradient(150deg,#e85a8a,#ff9d76);box-shadow:0 4px 14px #e85a8a40}
 .pt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .pt-head h2{margin:0;font-size:19px;font-weight:800;line-height:1.2}
 .pt-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:13.5px;font-weight:700;color:var(--mute)}
-.time{color:light-dark(#c9186b,#ff6eb4);font-weight:800}
-.vice{padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--c2) 15%,transparent);border:1px solid color-mix(in srgb,var(--c2) 35%,transparent);color:light-dark(#007791,#5ceeff);font-size:12px;font-weight:700}
+.time{color:light-dark(#b83265,#ff9d76);font-weight:800}
+.vice{padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--c2) 16%,transparent);border:1px solid color-mix(in srgb,var(--c2) 38%,transparent);color:light-dark(#157a70,#63e6d8);font-size:12px;font-weight:700}
 .chk{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;background:var(--card);color:var(--mute)}
 .chk input{position:absolute;opacity:0;pointer-events:none}
-.chk:has(input:checked){background:linear-gradient(135deg,var(--c),#9d4edd);border-color:transparent;color:#fff}
+.chk:has(input:checked){background:linear-gradient(135deg,#e85a8a,#2bb5a8);border-color:transparent;color:#fff}
 .body{grid-column:2;display:grid;gap:10px}
 .desc{margin:0;font-size:15px;color:var(--ink)}
 .sub{padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px;display:grid;gap:6px;border:1px solid var(--line)}
 .sub b{font-weight:800}
 .sub-links{display:flex;flex-wrap:wrap;gap:8px}
 .sub-links a{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700}
-.box{padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:1.45;border-left:3px solid var(--pk);background:color-mix(in srgb,var(--pk) 10%,transparent)}
-.box.cur{border-left-color:var(--cur);background:color-mix(in srgb,var(--cur) 11%,transparent)}
+.box{padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:1.45;border-left:3px solid var(--pk);background:color-mix(in srgb,var(--pk) 11%,transparent)}
+.box.cur{border-left-color:var(--cur);background:color-mix(in srgb,var(--cur) 12%,transparent)}
 .box b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;font-weight:700;font-size:14.5px;line-height:1.25;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.btn.pri{background:linear-gradient(135deg,var(--c),#b5179e);border-color:transparent;color:#fff;box-shadow:0 4px 14px color-mix(in srgb,var(--c) 35%,transparent)}
+.btn.pri{background:linear-gradient(135deg,#e85a8a,#c44b85);border-color:transparent;color:#fff;box-shadow:0 4px 14px #e85a8a40}
 .btn svg{flex:none}
 .routes{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:18px;margin-bottom:24px;display:grid;gap:10px}
 .routes h3{margin:0;font-family:"Bebas Neue","Plus Jakarta Sans",sans-serif;font-size:24px;letter-spacing:.03em}
