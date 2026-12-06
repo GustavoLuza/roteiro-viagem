@@ -102,6 +102,15 @@ main{padding:24px 0 64px}
 .who{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink);font-weight:700}
 .day.today{outline:3px solid var(--c);outline-offset:-3px}
 .range{font-weight:800;color:var(--mute);font-size:16px}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.theme-btn{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:var(--sh)}
+.live-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap}
+.rt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.rt a,.rt button{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:700 13.5px/1.2 "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.rt button[aria-pressed="true"]{background:var(--c);border-color:transparent;color:#fff}
+.ny .rt button[aria-pressed="true"]{color:#231a00}
+.city-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 14px}
+.city-head .prog{font-size:14px;font-weight:700;color:var(--mute)}
 .banner{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:16px 20px;border-radius:18px;background:linear-gradient(150deg,var(--c2),var(--c));color:#fff;margin-bottom:8px;box-shadow:var(--sh)}
 .banner b{font-size:22px;font-weight:800;letter-spacing:-.01em}
 .empty{color:var(--mute);padding:40px 0;text-align:center}
@@ -113,7 +122,10 @@ footer.f{color:var(--mute);font-size:14px;padding:8px 0 48px}
 </head>
 <body>
 <section class="hero wrap">
-  <h1>EUA + Panamá</h1>
+  <div class="hero-top">
+    <h1>EUA + Panamá</h1>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro"></button>
+  </div>
   <p>De 14 de dezembro ao Ano-Novo: os lugares do mapa da viagem, agrupados por região e organizados em dias. Toque num lugar para abrir a rota no Google Maps.</p>
   <div class="cities" id="cities"></div>
 </section>
@@ -128,7 +140,13 @@ footer.f{color:var(--mute);font-size:14px;padding:8px 0 48px}
 
 <script>
 {
-const C={or:{n:'Orlando',h:'orlando',m:'driving',full:'Orlando, FL'},ny:{n:'Nova York',h:'nova-york',m:'transit',full:'New York, NY'},dc:{n:'Washington',h:'washington',m:'transit',full:'Washington, DC'},pa:{n:'Panamá',h:'panama',m:'driving',full:'Ciudad de Panamá'}};
+const C={or:{n:'Orlando',h:'orlando',m:'driving',full:'Orlando, FL',tz:'America/New_York',ll:[28.5383,-81.3792]},ny:{n:'Nova York',h:'nova-york',m:'transit',full:'New York, NY',tz:'America/New_York',ll:[40.7128,-74.006]},dc:{n:'Washington',h:'washington',m:'transit',full:'Washington, DC',tz:'America/New_York',ll:[38.9072,-77.0369]},pa:{n:'Panamá',h:'panama',m:'driving',full:'Ciudad de Panamá',tz:'America/Panama',ll:[8.9824,-79.5199]}};
+const RT={
+  or:[['Trânsito ao vivo','https://www.google.com/maps/@28.48,-81.43,11z/data=!5m1!1e1'],['Voos MCO','https://www.google.com/search?q=MCO+Orlando+airport+flight+status']],
+  ny:[['Metrô ao vivo (MTA)','https://new.mta.info/'],['NJ Transit','https://www.njtransit.com/service-advisories'],['Voos EWR / JFK / LGA','https://www.google.com/search?q=EWR+airport+flight+status']],
+  dc:[['Metrô ao vivo (WMATA)','https://www.wmata.com/service/status/'],['Trens Amtrak','https://www.amtrak.com/track-your-train.html'],['Trânsito ao vivo','https://www.google.com/maps/@38.895,-77.036,13z/data=!5m1!1e1']],
+  pa:[['Trânsito ao vivo','https://www.google.com/maps/@8.99,-79.52,12z/data=!5m1!1e1'],['Voos PTY (Tocumen)','https://www.google.com/search?q=PTY+Tocumen+airport+flight+status']]
+};
 const ORDER=['or','ny','dc','pa'];
 const SLUG={dias:null,'nova-york':'ny',washington:'dc',orlando:'or',panama:'pa'};
 const cv=c=>`--c:var(--${c});--c2:var(--${c}2)`;
@@ -326,6 +344,19 @@ const ext='target="_blank" rel="noopener"';
 let done={};
 try{done=JSON.parse(localStorage.getItem('vg-done')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('vg-done',JSON.stringify(done))}catch(e){}};
+let onlyTodo=false,wx={};
+const localTime=c=>{try{return new Intl.DateTimeFormat('pt-BR',{timeZone:C[c].tz,hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(e){return ''}};
+const wxIcon=code=>code===0?'☀️':code<=3?'⛅':code<=48?'🌫️':code<=67?'🌧️':code<=77?'❄️':code<=82?'🌦️':'⛈️';
+const liveBadge=c=>{const tm=localTime(c),w=wx[c];const parts=[tm?`🕒 ${tm}`:'',w?`${wxIcon(w.code)} ${w.t}° (${w.min}°–${w.max}°)`:''].filter(Boolean);return parts.length?`<span class="live-pill">${parts.join(' · ')}</span>`:''};
+const rtBar=(c,extra='')=>`<div class="rt ${c}" style="${cv(c)}">${RT[c].map(([l,u])=>`<a href="${u}" ${ext}>⚡ ${esc(l)} ↗</a>`).join('')}${extra}</div>`;
+
+// Tema claro/escuro
+const tb=document.getElementById('themeBtn');
+const isDark=()=>{const cur=document.documentElement.dataset.theme;return cur?cur==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+const syncTheme=()=>{const d=isDark();tb.innerHTML=d?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';tb.title=d?'Mudar para tema claro':'Mudar para tema escuro'};
+try{const st=localStorage.getItem('vg-theme');if(st==='light'||st==='dark')document.documentElement.dataset.theme=st}catch(e){}
+syncTheme();
+tb.addEventListener('click',()=>{const nxt=isDark()?'light':'dark';document.documentElement.dataset.theme=nxt;try{localStorage.setItem('vg-theme',nxt)}catch(e){}syncTheme()});
 
 function trajetos(st,c){
   if(st.length<2)return[];
@@ -376,7 +407,7 @@ function banner(){
 function viewDays(){
   return banner()+ORDER.map(c=>{
     let k=0;const ds=D.filter(d=>d.c===c).sort((a,b)=>{const x=a.dt||'9',y=b.dt||'9';return x<y?-1:x>y?1:0});
-    return `<div class="sec" style="${cv(c)}"><span class="dot"></span><h2>${C[c].n}</h2><span class="range">${PER[c][0]}</span><a href="#${C[c].h}">Todos os lugares →</a><p>${esc(PER[c][1])}</p></div><div class="days">`+
+    return `<div class="sec" style="${cv(c)}"><span class="dot"></span><h2>${C[c].n}</h2><span class="range">${PER[c][0]}</span>${liveBadge(c)}<a href="#${C[c].h}">Todos os lugares →</a><p>${esc(PER[c][1])}</p></div>${rtBar(c)}<div class="days">`+
     ds.map(d=>dayCard(d,d.dt?0:++k)).join('')+`</div>`;
   }).join('');
 }
@@ -392,9 +423,13 @@ function card(p){
 }
 
 function viewCity(c){
-  return Z.filter(z=>z[0].startsWith(c)).map(([id,name,desc])=>{
-    const ps=P.filter(p=>p.z===id);
+  const all=P.filter(p=>p.c===c&&p.t!=='h'),vis=all.filter(p=>done[p.id]).length;
+  const head=`<div class="city-head"><span class="prog" id="cityProg">${vis}/${all.length} visitados</span>${liveBadge(c)}</div>${rtBar(c,`<button type="button" id="todoBtn" aria-pressed="${onlyTodo}">Só pendentes</button>`)}`;
+  const zones=Z.filter(z=>z[0].startsWith(c)).map(([id,name,desc])=>{
+    const ps=P.filter(p=>p.z===id&&(!onlyTodo||!done[p.id]));
+    if(!ps.length)return '';
     return `<section class="zone"><div class="sec" style="${cv(c)}"><span class="dot"></span><h2>${esc(name)}</h2>${desc?`<p>${esc(desc)}</p>`:''}</div>${ps.length>1&&!id.endsWith('-h')?`<div class="walk" style="${cv(c)}">${trajBtns(ps.filter(p=>p.t!=='h'),c)}</div>`:''}<div class="grid">${ps.map(card).join('')}</div></section>`}).join('');
+  return head+(zones||'<p class="empty">Todos os lugares desta cidade já foram marcados como visitados! 🎉</p>');
 }
 
 function viewSearch(q){
@@ -414,11 +449,24 @@ main.addEventListener('change',e=>{
   const id=e.target.dataset?.id;if(!id)return;
   if(e.target.checked)done[id]=1;else delete done[id];
   save();e.target.closest('.pl').classList.toggle('done',e.target.checked);
+  const cp=document.getElementById('cityProg');
+  if(cp){if(onlyTodo)render();else{let h=location.hash.slice(1);const c=SLUG[h];if(c){const all=P.filter(p=>p.c===c&&p.t!=='h');cp.textContent=`${all.filter(p=>done[p.id]).length}/${all.length} visitados`}}}
+});
+main.addEventListener('click',e=>{
+  if(e.target.closest('#todoBtn')){onlyTodo=!onlyTodo;render()}
 });
 qi.addEventListener('input',render);
 document.getElementById('tabs').addEventListener('click',()=>{if(qi.value){qi.value='';setTimeout(render)}});
 window.addEventListener('hashchange',()=>{render();main.scrollIntoView()});
 render();
+// Clima ao vivo via Open-Meteo (sem chave; falha silenciosamente se offline)
+fetch(`https://api.open-meteo.com/v1/forecast?latitude=${ORDER.map(c=>C[c].ll[0]).join(',')}&longitude=${ORDER.map(c=>C[c].ll[1]).join(',')}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`)
+  .then(r=>r.ok?r.json():null)
+  .then(data=>{
+    if(!Array.isArray(data))return;
+    data.forEach((d,i)=>{const c=ORDER[i];if(d?.current&&d?.daily)wx[c]={t:Math.round(d.current.temperature_2m),code:d.current.weather_code,max:Math.round(d.daily.temperature_2m_max[0]),min:Math.round(d.daily.temperature_2m_min[0])}});
+    render();
+  }).catch(()=>{});
 }
 </script>
 </body>
