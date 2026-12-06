@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guia EUA + Panamá</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE friendly, modern travel app used on a phone in the street
+   IDEA a travel app's home: four illustrated city cards, then route cards with numbered stops
+   PICTURE four city tiles in each city's colour with a drawn skyline (NY towers, DC dome and obelisk, Orlando coaster and palms, Panama towers and a ship)
+   COLOUR neutral ground; Orlando orange, NYC taxi yellow, DC capitol red, Panama canal teal as gradients
+   TYPE Plus Jakarta Sans 800 titles, 500 text
+   LAYOUT hero title + 4 tiles (2x2 on phone); sticky pill nav; day cards in 2-3 columns, one on phone; place cards in a grid */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0c0e12);--ink:light-dark(#12151a,#eef0f4);--mute:light-dark(#5f6672,#98a0ad);--line:light-dark(#e2e5ea,#232831);--card:light-dark(#ffffff,#151920);--soft:light-dark(#eef0f3,#1c2129);--sh:light-dark(0 1px 2px #0000000d,0 4px 16px #00000010,0 1px 2px #0006);--or:#f2652a;--or2:#ff9f43;--ny:#f5b800;--ny2:#ffd84d;--dc:#d22d3d;--dc2:#ff6b6b;--pa:#0f8f8a;--pa2:#2ec4b6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.hero{padding-top:clamp(28px,5vw,56px);padding-bottom:24px}
+.hero h1{margin:0;font-size:clamp(34px,6vw,52px);font-weight:800;line-height:1.05;letter-spacing:-.03em}
+.hero p{margin:8px 0 0;color:var(--mute);font-size:17px;max-width:56ch}
+.cities{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.city{position:relative;overflow:hidden;border-radius:20px;aspect-ratio:4/3.1;padding:16px;color:#fff;background:linear-gradient(150deg,var(--c2),var(--c));box-shadow:var(--sh);display:flex;flex-direction:column;justify-content:flex-start;transition:transform .2s}
+.city.ny{color:#231a00}
+.city svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:62%}
+.city b{position:relative;font-size:clamp(19px,2.4vw,26px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.city em{font-style:normal}
+.city span{position:relative;font-size:14px;font-weight:700;opacity:.85}
+.city[aria-current]{outline:3px solid var(--ink);outline-offset:3px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:10px;align-items:center;padding-block:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;flex:1 1 auto;scrollbar-width:none}
+.tabs a{flex:none;font-weight:700;font-size:15px;padding:0 16px;height:44px;display:flex;align-items:center;gap:8px;border-radius:999px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.tabs a i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.tabs a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{flex:1 1 220px;position:relative}
+.search svg{position:absolute;left:14px;top:50%;translate:0 -50%;color:var(--mute)}
+#q{width:100%;font:500 16px "Plus Jakarta Sans",sans-serif;height:44px;padding:0 14px 0 42px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+#q:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+main{padding:24px 0 64px}
+.sec{display:flex;align-items:center;gap:12px;margin:36px 0 14px;flex-wrap:wrap}
+.sec:first-child{margin-top:4px}
+.sec h2{margin:0;font-size:clamp(24px,3vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.sec .dot{width:14px;height:14px;border-radius:50%;background:linear-gradient(150deg,var(--c2),var(--c))}
+.sec a,.sec p{color:var(--mute);font-size:15px;font-weight:700;margin:0}
+.sec a{margin-left:auto}
+.sec p{flex-basis:100%;font-weight:500}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;align-items:start}
+.day{background:var(--card);border-radius:20px;box-shadow:var(--sh);overflow:hidden}
+.day header{padding:16px 18px 12px;display:flex;gap:12px;align-items:center}
+.num{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;background:linear-gradient(150deg,var(--c2),var(--c))}
+.ny .num,.ny .n,.ny .pri{color:#231a00}
+.day h3{margin:0;font-size:19px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.day header small{display:block;color:var(--mute);font-size:13px;font-weight:600}
+.stops{list-style:none;margin:0;padding:0 10px 6px}
+.stops li{position:relative}
+.stops li:not(:last-child)::after{content:"";position:absolute;left:23px;top:40px;bottom:-8px;width:2px;background:color-mix(in srgb,var(--c) 35%,transparent)}
+.stop{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 8px;border-radius:12px}
+.stop:hover{background:var(--soft)}
+.stop.plain:hover{background:none}
+.stop.plain b{font-weight:600}
+.stop.plain .n{background:var(--card);color:var(--c);border:2px solid var(--c)}
+.n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;background:var(--c);position:relative;z-index:1}
+.stop b{display:block;font-weight:700;font-size:15.5px;line-height:1.3}
+.stop small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.stop .t{color:var(--c);font-weight:800;text-transform:none}
+.ny .stop .t{color:light-dark(#9a7400,var(--ny))}
+.stop svg{color:var(--mute)}
+.tip{margin:4px 18px 0;padding:10px 12px;background:var(--soft);border-radius:12px;font-size:14px;color:var(--mute);display:flex;gap:8px}
+.day footer{padding:12px 18px 18px;display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;font-weight:700;font-size:14.5px;border:1px solid var(--line);background:var(--card);white-space:nowrap;cursor:pointer;color:var(--ink)}
+.btn.pri{background:var(--c);border-color:transparent;color:#fff}
+.btn.wide{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.zone{margin-bottom:8px}
+.zone .walk{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}
+.pl{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:14px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-content:start;transition:opacity .2s}
+.ic{grid-row:span 2;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.ny .ic{color:light-dark(#9a7400,var(--ny))}
+.pl .nm{font-weight:800;font-size:16.5px;line-height:1.25;align-self:center}
+.kind{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:2px;background:var(--soft);color:var(--mute)}
+.kind.s{background:color-mix(in srgb,var(--pa2) 18%,transparent);color:light-dark(#0b6b67,#5ee0d3)}
+.pl p{margin:0;font-size:14px;color:var(--mute);grid-column:2}
+.acts{grid-column:1/-1;display:flex;gap:8px;margin-top:10px}
+.acts .pri{flex:1}
+.chk{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;background:var(--card);color:var(--mute)}
+.chk input{position:absolute;opacity:0;pointer-events:none}
+.chk:has(input:checked){background:var(--c);border-color:transparent;color:#fff}
+.chk:has(input:focus-visible){outline:3px solid var(--or);outline-offset:2px}
+.pl.done{opacity:.6}
+.pl.done .nm{text-decoration:line-through}
+.num.date{flex-direction:column;display:flex;align-items:center;justify-content:center;line-height:1;font-size:11px;font-weight:800;text-transform:uppercase;gap:1px}
+.num.date b{font-size:19px}
+.who{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink);font-weight:700}
+.day.today{outline:3px solid var(--c);outline-offset:-3px}
+.range{font-weight:800;color:var(--mute);font-size:16px}
+.banner{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:16px 20px;border-radius:18px;background:linear-gradient(150deg,var(--c2),var(--c));color:#fff;margin-bottom:8px;box-shadow:var(--sh)}
+.banner b{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.empty{color:var(--mute);padding:40px 0;text-align:center}
+footer.f{color:var(--mute);font-size:14px;padding:8px 0 48px}
+@media(max-width:700px){.city em{display:none}.cities{grid-template-columns:repeat(2,minmax(0,1fr))}.city{aspect-ratio:5/3.6}}
+@media(hover:hover){.city:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.city,.pl{transition:none}}
+</style>
+</head>
+<body>
+<section class="hero wrap">
+  <h1>EUA + Panamá</h1>
+  <p>De 14 de dezembro ao Ano-Novo: os lugares do mapa da viagem, agrupados por região e organizados em dias. Toque num lugar para abrir a rota no Google Maps.</p>
+  <div class="cities" id="cities"></div>
+</section>
+<nav>
+  <div class="wrap">
+    <div class="tabs" id="tabs"></div>
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar lugar" aria-label="Buscar lugar" autocomplete="off"></label>
+  </div>
+</nav>
+<main class="wrap" id="main"></main>
+<footer class="f wrap">“Rota” abre o caminho no Google Maps a partir de onde você está; “Trajeto” abre as paradas em ordem, até 5 por trecho. “Sugestão” marca o que não estava no mapa original. Horários mudam em feriados: confira antes de ir. O que você marcar como visitado fica salvo só neste aparelho.</footer>
+
+<script>
+{
+const C={or:{n:'Orlando',h:'orlando',m:'driving',full:'Orlando, FL'},ny:{n:'Nova York',h:'nova-york',m:'transit',full:'New York, NY'},dc:{n:'Washington',h:'washington',m:'transit',full:'Washington, DC'},pa:{n:'Panamá',h:'panama',m:'driving',full:'Ciudad de Panamá'}};
+const ORDER=['or','ny','dc','pa'];
+const SLUG={dias:null,'nova-york':'ny',washington:'dc',orlando:'or',panama:'pa'};
+const cv=c=>`--c:var(--${c});--c2:var(--${c}2)`;
+
+const Z=[
+ ['ny-bk','Brooklyn e DUMBO','Perto do Sheraton Brooklyn. Melhor no fim da tarde; no inverno o sol se põe por volta das 16h30.'],
+ ['ny-lm','Lower Manhattan e Estátua','Os barcos para a Estátua saem do Battery Park; compre com antecedência no site oficial (Statue City Cruises).'],
+ ['ny-ts','Times Square e Midtown sul','Tudo a pé entre a 23rd e a 47th St.'],
+ ['ny-5a','5ª Avenida e Rockefeller','Concentrado entre a 49th e a 59th St.'],
+ ['ny-cp','Central Park e Upper West Side','Museu pela manhã, parque depois, descendo para o sul.'],
+ ['ny-wv','High Line, Village e Downtown','Do norte para o sul pelo lado oeste, terminando no Lower East Side.'],
+ ['ny-ex','Mais longe','Vale a ida de metrô ou Uber.'],
+ ['ny-h','Hospedagem',''],
+ ['dc-mon','Monumentos e Casa Branca','Abertos 24h e lindos iluminados. A volta inteira tem uns 5 km a pé.'],
+ ['dc-mus','Museus do National Mall','Smithsonian: grátis, 10h–17h, um ao lado do outro.'],
+ ['dc-cap','Capitol Hill','Ao lado da Union Station.'],
+ ['dc-out','Fora do Mall','Precisam de Uber ou metrô.'],
+ ['dc-h','Hospedagem',''],
+ ['or-uni','Universal','Universal Studios, Islands of Adventure, Epic Universe e CityWalk.'],
+ ['or-sea','SeaWorld e Busch Gardens','O Quick Queue (fila rápida) compensa em dias cheios.'],
+ ['or-kis','Kissimmee: casa e compras','As lojas da US-192 ficam a poucos minutos de carro da casa.'],
+ ['or-wdw','Disney','Para quem vai à Disney no dia 16.'],
+ ['or-ds','Disney Springs, outlets e shoppings','Compras e jantar, entrada gratuita.'],
+ ['or-air','Aeroporto',''],
+ ['pa-canal','Canal e Albrook','Lado oeste da cidade, um perto do outro.'],
+ ['pa-casco','Casco Viejo e orla','Centro histórico e a Cinta Costera.'],
+ ['pa-viejo','Panamá Viejo','A leste, no caminho do aeroporto de Tocumen.'],
+ ['pa-h','Hospedagem',''],
+];
+
+// t: m = do mapa, s = sugestão, h = hospedagem do mapa
+const P=[
+ ['dumbo','ny-bk','m','DUMBO – vista da Manhattan Bridge',[40.7033165,-73.9895698],0,'A foto clássica na Washington St.'],
+ ['pebble','ny-bk','m','Pebble Beach',[40.7043517,-73.9905712],0,''],
+ ['john','ny-bk','m','John Street Park',[40.7049416,-73.987486],0,''],
+ ['bbridge','ny-bk','m','Ponte do Brooklyn',[40.7060855,-73.9968643],0,'No sentido Brooklyn → Manhattan o skyline fica de frente. Uns 30 min a pé.'],
+ ['prom','ny-bk','s','Brooklyn Heights Promenade',null,'Brooklyn Heights Promenade','Mirante sobre Manhattan, bonito à noite.'],
+ ['tom','ny-bk','s','Time Out Market (DUMBO)',null,'Time Out Market New York, 55 Water St, Brooklyn','Praça de alimentação com terraço virado para as pontes.'],
+ ['bull','ny-lm','m','Touro de Wall Street',[40.7055746,-74.0134499],0,'Antes das 9h tem bem menos fila para foto.'],
+ ['liberty','ny-lm','m','Estátua da Liberdade (embarque no Battery Park)',[40.689374,-74.0445142],'Statue City Cruises, Battery Park, New York','A rota leva ao embarque. Tem raio-x tipo aeroporto. A coroa tem 162 degraus em espiral estreita, sem elevador. O barco também para em Ellis Island.'],
+ ['911','ny-lm','m','Memorial e Museu do 11 de Setembro',[40.7115776,-74.0133362],0,'Os espelhos d’água ficam abertos até a noite.'],
+ ['owtc','ny-lm','m','One World Trade Center',[40.7127431,-74.0133795],0,'Mirante One World Observatory no topo (pago).'],
+ ['oculus','ny-lm','m','Oculus World Trade Center',[40.7115663,-74.0114261],0,''],
+ ['ts','ny-ts','m','Times Square',[40.7579747,-73.9855426],0,'Mais bonita à noite.'],
+ ['bway','ny-ts','m','Broadway',[40.7594235,-73.9850933],0,'Ingressos com desconto para o mesmo dia na cabine TKTS, embaixo da escadaria vermelha.'],
+ ['nypl','ny-ts','m','Biblioteca Pública de NY',[40.760854,-73.977245],0,'Fecha em 25/12.'],
+ ['bryant','ny-ts','s','Bryant Park Winter Village',null,'Bryant Park Winter Village, New York','Feirinha de Natal e pista de patinação gratuita, atrás da biblioteca.'],
+ ['summit','ny-ts','s','SUMMIT One Vanderbilt',null,'SUMMIT One Vanderbilt, New York','Mirante com salas espelhadas, ao lado da Grand Central.'],
+ ['gct','ny-ts','m','Estação Grand Central',[40.7533582,-73.9768041],0,'Olhe o teto do saguão principal e procure a “galeria dos sussurros”.'],
+ ['esb','ny-ts','m','Empire State Building',[40.7484405,-73.9856644],0,'Aberto todos os dias, inclusive no Natal.'],
+ ['flat','ny-ts','m','Flatiron Building',[40.7410605,-73.9896986],0,''],
+ ['macys','ny-ts','s','Vitrines da Macy’s Herald Square',null,'Macy\'s Herald Square, New York','Vitrines de Natal, a 2 quadras do Empire State.'],
+ ['artich','ny-ts','m','Artichoke Basille’s Pizza',[40.7533252,-73.9867262],0,''],
+ ['rock','ny-5a','m','Rockefeller Center',[40.7587402,-73.9786736],0,'Árvore de Natal e pista de patinação. Lotado à noite, mais tranquilo cedo.'],
+ ['radio','ny-5a','m','Radio City Music Hall',[40.759976,-73.9799772],0,'Christmas Spectacular com as Rockettes (ingresso à parte).'],
+ ['moma','ny-5a','m','MoMA',[40.7614327,-73.9776216],0,'Fecha em 25/12. Compre online.'],
+ ['saks','ny-5a','s','Show de luzes da Saks',null,'Saks Fifth Avenue, 611 5th Ave, New York','Fachada iluminada com música a cada poucos minutos depois que escurece, em frente ao Rockefeller.'],
+ ['totr','ny-5a','s','Top of the Rock',null,'Top of the Rock, 30 Rockefeller Plaza','Mirante com o Empire State na paisagem. Vá no pôr do sol.'],
+ ['apple','ny-5a','m','Apple Fifth Avenue',[40.7638478,-73.9729785],0,'O cubo de vidro, aberto 24h.'],
+ ['trump','ny-5a','m','Trump Tower',[40.7624284,-73.973794],0,''],
+ ['halal','ny-5a','m','The Halal Guys',[40.7617724,-73.9793516],0,'A comida de rua mais famosa de NY: carrinho na esquina da 53rd com a 6ª Av.'],
+ ['adel','ny-5a','m','Adel’s Famous Halal Food',[40.7591946,-73.9811521],0,'Alternativa ao Halal Guys, em geral com menos fila.'],
+ ['amnh','ny-cp','m','Museu Americano de História Natural',[40.7813241,-73.9739882],0,'Fecha em 25/12. Compre online; abre às 10h.'],
+ ['bow','ny-cp','m','Bow Bridge',[40.7757544,-73.9717784],0,''],
+ ['beth','ny-cp','m','Bethesda Fountain',[40.7743214,-73.9708829],0,'Depois, desça pelo Mall (alameda das árvores) até a 59th St.'],
+ ['vessel','ny-wv','s','Hudson Yards (Vessel e Edge)',null,'Hudson Yards, New York','Começo da High Line. O Edge é o mirante com piso de vidro.'],
+ ['hline','ny-wv','m','High Line',[40.7479925,-74.0047649],0,'Parque suspenso de 2,3 km; caminhe do norte para o sul.'],
+ ['chelsea','ny-wv','s','Chelsea Market',null,'Chelsea Market, 75 9th Ave, New York','Mercado coberto para almoçar, embaixo da High Line.'],
+ ['little','ny-wv','m','Little Island',[40.7420024,-74.010299],0,''],
+ ['ghost','ny-wv','m','Quartel dos Caça-Fantasmas',[40.7195656,-74.0066124],0,'Hook & Ladder 8, em Tribeca. É um quartel de bombeiros ativo: foto só por fora.'],
+ ['joes','ny-wv','m','Joe’s Pizza (Homem-Aranha)',[40.7306597,-74.0021707],0,'Na Carmine St.'],
+ ['wsq','ny-wv','m','Washington Square Park',[40.7308838,-73.997332],0,''],
+ ['katz','ny-wv','m','Katz’s Delicatessen',[40.722233,-73.987429],0,'Peça o pastrami. Pegue o tíquete na entrada e não perca.'],
+ ['moyn','ny-ex','s','Moynihan Train Hall (Penn Station)',null,'Moynihan Train Hall, New York','Embarque dos trens Amtrak, na 8ª Av em frente à Penn Station. Metrô A, C ou E até 34 St–Penn Station.'],
+ ['penn','ny-ex','s','Penn Station (NJ Transit)',null,'Penn Station, New York','Os trens da NJ Transit para o aeroporto de Newark saem daqui.'],
+ ['woodbury','ny-ex','s','Woodbury Common Premium Outlets',null,'Woodbury Common Premium Outlets, Central Valley, NY','O outlet mais famoso perto de NY, com ônibus diretos a partir da Port Authority (cerca de 1h15).'],
+ ['ewr','ny-ex','s','Aeroporto de Newark (EWR)',null,'Newark Liberty International Airport','Em New Jersey. Do Brooklyn: 45 min a 1h15 de carro, ou NJ Transit a partir da Penn Station + AirTrain.'],
+ ['barclays','ny-ex','s','Barclays Center',null,'Barclays Center, Brooklyn','Arena dos Nets, no Brooklyn, perto do hotel.'],
+ ['dyker','ny-ex','s','Luzes de Natal de Dyker Heights',null,'Dyker Heights Christmas Lights, Brooklyn','Casas decoradas de forma exagerada; melhor das 17h às 21h.'],
+ ['sher','ny-h','h','Sheraton Brooklyn',[40.6915504,-73.984484],0,'Metrô Jay St–MetroTech (A, C, F, R) a 3 quadras. DUMBO e a Ponte do Brooklyn ficam a uns 15 min a pé.'],
+
+ ['union','dc-cap','m','Union Station',[38.8985436,-77.0071944],0,'Estação de trem e metrô (saída da 1st Street).'],
+ ['capitol','dc-cap','m','Capitólio dos EUA',[38.8899389,-77.0090505],0,'Todos os dias, 8h30–16h30. Tour gratuito com reserva online.'],
+ ['loc','dc-cap','m','Biblioteca do Congresso',[38.888684,-77.004719],0,'Terça, 10h–17h. Gratuito; recomendado reservar horário.'],
+ ['eastern','dc-cap','m','Eastern Market',[38.8864481,-76.996479],0,'Mercado para almoçar; fecha às segundas.'],
+ ['botan','dc-cap','s','Jardim Botânico dos EUA',null,'United States Botanic Garden, Washington, DC','Grátis, ao pé do Capitólio. Em dezembro tem exposição de Natal com trenzinhos.'],
+ ['wh','dc-mon','m','Casa Branca',[38.8976763,-77.0365298],0,'Tour de terça a quinta pela manhã, pedido com meses de antecedência. Vista de fora pela Lafayette Square ou pela Ellipse.'],
+ ['tree','dc-mon','s','Árvore de Natal Nacional',null,'National Christmas Tree, The Ellipse, Washington, DC','Na Ellipse, ao sul da Casa Branca, acesa à noite em dezembro.'],
+ ['wmon','dc-mon','m','Monumento de Washington',[38.8894838,-77.0352791],0,'Todos os dias, 9h–17h. Mirante exige reserva.'],
+ ['lincoln','dc-mon','m','Memorial Lincoln',[38.8892686,-77.050176],0,'Aberto 24h. Melhor no pôr do sol.'],
+ ['fdr','dc-mon','m','Memorial Franklin D. Roosevelt',[38.8834579,-77.0429536],0,'Aberto 24h.'],
+ ['jeff','dc-mon','m','Jefferson Memorial',[38.8814158,-77.0364657],0,'Aberto 24h; reflexo bonito no Tidal Basin à noite.'],
+ ['nmnh','dc-mus','m','Museu Nacional de História Natural',[38.8912662,-77.0260654],0,'Todos os dias, 10h–17h.'],
+ ['nga','dc-mus','m','Galeria Nacional de Arte',[38.891298,-77.019965],0,'Todos os dias, 10h–17h.'],
+ ['hirsh','dc-mus','m','Hirshhorn Museum',[38.8881608,-77.0229682],0,'Todos os dias, 10h–17h.'],
+ ['nasm','dc-mus','m','Museu Nacional do Ar e Espaço',[38.8882063,-77.0198164],0,'Grátis, mas precisa de ingresso com horário (reserve online).'],
+ ['temple','dc-out','m','House of the Temple',[38.9137217,-77.0358464],0,'Segunda a quinta, 9h–16h30.'],
+ ['gwmm','dc-out','m','George Washington Masonic Memorial',[38.80748,-77.06598],0,'Em Alexandria. Aberto na segunda, 9h–17h. Metrô King St–Old Town.'],
+ ['bens','dc-out','s','Ben’s Chili Bowl',null,'Ben\'s Chili Bowl, 1213 U St NW, Washington, DC','Desde 1958. Na parede, um cartaz avisa que fiado só para a família Obama. A U Street é o berço do blues em DC.'],
+ ['gtown','dc-out','s','Georgetown',null,'Georgetown Waterfront Park, Washington, DC','Bairro histórico com lojas na M St e orla no rio Potomac.'],
+ ['quincy','dc-h','h','The Quincy, an Ascend Collection Hotel',[38.9040125,-77.0426388],0,'Metrô mais próximo: Farragut North (linha vermelha).'],
+
+ ['usf','or-uni','s','Universal Studios e Islands of Adventure',null,'Universal Studios Florida, Orlando','O Hogwarts Express liga os dois parques (precisa de ingresso parque-a-parque).'],
+ ['epic','or-uni','s','Epic Universe',null,'Epic Universe, Orlando','O parque mais novo da Universal. Chegue antes da abertura.'],
+ ['cw','or-uni','s','Universal CityWalk',null,'Universal CityWalk, Orlando','Restaurantes e bares na saída dos parques, sem ingresso.'],
+ ['sw','or-sea','s','SeaWorld Orlando',null,'SeaWorld Orlando','Montanhas-russas Mako, Kraken, Manta, Pipeline e Ice Breaker.'],
+ ['shut','or-sea','m','Shuttle Busch Gardens',[28.3869719,-81.485479],0,'Ponto de saída do ônibus para o Busch Gardens, em frente ao Publix da Vineland Ave.'],
+ ['bg','or-sea','s','Busch Gardens Tampa',null,'Busch Gardens Tampa Bay','Em Tampa, cerca de 1h15 de Orlando.'],
+ ['airbnb','or-kis','h','Airbnb (casa)',[28.3388602,-81.4913571],0,''],
+ ['wmt','or-kis','m','Walmart Supercenter',[28.3416355,-81.4864226],0,'Ao lado da casa.'],
+ ['burl','or-kis','m','Burlington',[28.3444744,-81.4262673],0,''],
+ ['tjm','or-kis','m','T.J. Maxx',[28.3425818,-81.4302695],0,''],
+ ['ross','or-kis','m','Ross Dress for Less',[28.3444934,-81.4236918],0,''],
+ ['bby','or-kis','m','Best Buy',[28.3409181,-81.4212519],0,''],
+ ['oldt','or-kis','s','Old Town Kissimmee',null,'Old Town Kissimmee, 5770 W Irlo Bronson Memorial Hwy','Sábado à noite tem desfile gratuito de carros antigos.'],
+ ['mco','or-air','s','Aeroporto de Orlando (MCO)',null,'Orlando International Airport',''],
+ ['mk','or-wdw','s','Magic Kingdom',null,'Magic Kingdom Park, Walt Disney World','O parque clássico da Disney. O estacionamento fica no Transportation and Ticket Center, do outro lado do lago.'],
+ ['dsp','or-ds','m','Disney Springs',[28.3705684,-81.5193588],0,'Estacionamento gratuito nas garagens Orange e Lime.'],
+ ['vino','or-ds','s','Orlando Vineland Premium Outlets',null,'Orlando Vineland Premium Outlets','Outlet de marcas, perto do ponto do shuttle.'],
+ ['fmall','or-ds','s','The Florida Mall',null,'The Florida Mall, Orlando','O maior shopping de Orlando, perto do aeroporto.'],
+
+ ['mira','pa-canal','m','Miraflores – Canal do Panamá',[8.9972715,-79.5913604],0,'Centro de visitantes por volta das 8h–17h (confira). Os navios costumam passar mais pela manhã.'],
+ ['albrook','pa-canal','m','Albrook Mall',[8.9743549,-79.5526376],0,'Shopping enorme, bom para almoçar depois de Miraflores.'],
+ ['ancon','pa-canal','s','Cerro Ancón',null,'Cerro Ancón, Panamá','Mirante com vista da cidade inteira e do canal.'],
+ ['casco','pa-casco','m','Casco Viejo',[8.9531326,-79.5357556],0,'Centro histórico: Plaza de Francia, Plaza Mayor e rooftops com vista.'],
+ ['marisc','pa-casco','s','Mercado de Mariscos',null,'Mercado de Mariscos, Panamá','Ceviche fresco, na entrada do Casco Viejo.'],
+ ['cinta','pa-casco','s','Cinta Costera',null,'Cinta Costera, Panamá','Orla com ciclovia e vista dos prédios; ponto popular para os fogos do Ano-Novo.'],
+ ['amador','pa-casco','s','Calzada de Amador e Biomuseo',null,'Biomuseo, Calzada de Amador, Panamá','Calçadão sobre o mar, com o museu colorido do Frank Gehry.'],
+ ['pviejo','pa-viejo','m','Panamá Viejo',[9.0066593,-79.4851348],0,'Ruínas da primeira cidade, de 1519. Pode fechar em feriados.'],
+ ['pty','pa-viejo','s','Aeroporto de Tocumen (PTY)',null,'Aeropuerto Internacional de Tocumen','A leste da cidade.'],
+ ['pahotel','pa-h','h','Hotel (Panamá)',[8.9909168,-79.5239509],0,''],
+].map(([id,z,t,n,ll,q,d])=>({id,z,t,n,ll,q,d,c:z.slice(0,2)}));
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+
+// Dias sugeridos: [quando, id, observação]
+// Dias: dt = data (quando fixa), who = quem vai, s = [quando, id ou null, observação]
+const D=[
+ {c:'or',dt:'2026-12-14',t:'Chegada em Orlando',s:[['13:34','mco','Pouso, imigração, malas e retirada do carro'],['16:30','airbnb','Saída do aeroporto para a casa, uns 30 min'],['noite','wmt','Mercado para a semana, perto da casa'],['noite','dsp','Se sobrar energia: aberto até tarde']]},
+ {c:'or',dt:'2026-12-15',t:'Universal Studios + Islands of Adventure',s:[['abertura','usf'],['noite','cw']],tip:'Cheguem antes da abertura: as filas crescem rápido depois das 10h.'},
+ {c:'or',dt:'2026-12-17',t:'Epic Universe',s:[['abertura','epic']]},
+ {c:'or',dt:'2026-12-16',who:'Quem vai ao SeaWorld',t:'SeaWorld',s:[['abertura','sw'],['noite','wmt','Mercado na volta para casa']]},
+ {c:'or',dt:'2026-12-16',who:'Quem vai à Disney',t:'Magic Kingdom',s:[['abertura','mk','Estacionem no Transportation and Ticket Center; de lá, barca ou monotrilho até o parque'],['noite',null,'Fogos no castelo']],tip:'Contem 30 a 45 min entre o estacionamento e a entrada. Ingresso e horário da Disney são separados dos da Universal.'},
+ {c:'or',dt:'2026-12-18',t:'Busch Gardens Tampa',s:[['manhã','shut','Saída do ônibus'],['dia todo','bg']]},
+ {c:'or',dt:'2026-12-19',t:'Dia livre: compras',s:[['manhã','burl'],['','tjm'],['','ross'],['','bby'],['tarde','vino'],['noite','dsp']],tip:'Voltem cedo para arrumar as malas: amanhã a saída de casa é às 6h45. É sábado, então dá para trocar Disney Springs pelo desfile de carros antigos de Old Town à noite.'},
+ {c:'ny',dt:'2026-12-20',t:'Voo para Nova York e DUMBO',s:[['6:45','airbnb','Sair de casa com as malas já no carro'],['7:15','mco','Devolver o carro (placas “Rental Car Return”)'],['8:00',null,'Despachar as malas e passar pela segurança; em dezembro a fila é longa'],['10:55',null,'Voo para Nova York'],['tarde','sher','Do aeroporto ao hotel: contem 1h a 1h30 com as malas'],['16:30','dumbo','Pôr do sol, a 15 min a pé do hotel'],['','pebble'],['','john'],['jantar','tom']],tip:'Margem do aeroporto: 2h antes do voo para despachar, mais 30 min para devolver o carro.'},
+ {c:'ny',dt:'2026-12-21',who:'Quem fica em NY',t:'Jogo do Brooklyn Nets',s:[['manhã',null,'Manhã livre para descansar'],['tarde','summit'],['noite','barclays','Brooklyn Nets. A uns 15 min a pé do hotel, ou metrô até Atlantic Av–Barclays Ctr']],tip:'Cheguem à arena 45 min a 1h antes: tem revista na entrada, e bolsas grandes não entram. Confiram o horário no ingresso.'},
+ {c:'ny',dt:'2026-12-22',who:'Quem fica em NY',t:'Outlet Woodbury Common',s:[['manhã','woodbury','Ônibus direto a partir da Port Authority, cerca de 1h15'],['noite','prom','Na volta, perto do hotel']],tip:'Dia de compras enquanto o outro grupo ainda está em Washington.'},
+ {c:'ny',dt:'2026-12-23',who:'Todos',t:'Estátua da Liberdade e Lower Manhattan',s:[['9:30','bull','Antes da multidão'],['11:00','liberty','Chegar 30 min antes: tem raio-x tipo aeroporto'],['11:30',null,'Embarque no horário marcado'],['tarde','oculus'],['','owtc'],['','911'],['noite','bbridge','Atravessem para o Brooklyn com a cidade acesa']]},
+ {c:'ny',dt:'2026-12-24',t:'Véspera de Natal na 5ª Avenida',s:[['10:30','moma'],['almoço','halal'],['tarde','rock'],['','radio'],['','apple'],['','trump'],['noite','saks']],tip:'Muitos restaurantes fecham cedo hoje e amanhã: reservem o jantar.'},
+ {c:'ny',dt:'2026-12-25',t:'Natal: Times Square e Midtown sul',s:[['manhã','gct'],['','nypl','Só por fora hoje'],['','bryant'],['tarde','esb'],['','flat'],['noite','ts'],['','bway']],tip:'Em 25/12 fecham o MoMA, o Museu de História Natural e a Biblioteca. Tudo deste dia funciona por fora, e o Empire State abre.'},
+ {c:'ny',dt:'2026-12-26',t:'High Line, Village e Lower East Side',s:[['10:00','vessel'],['','hline'],['almoço','chelsea'],['','little'],['tarde','ghost'],['','joes'],['','wsq'],['jantar','katz']]},
+ {c:'ny',dt:'2026-12-27',t:'Museu de História Natural e Central Park',s:[['10:00','amnh'],['tarde','bow'],['','beth'],['pôr do sol','totr']],tip:'Domingo depois do Natal lota: comprem o museu online.'},
+ {c:'ny',dt:'2026-12-28',t:'Dia livre e malas',s:[['','woodbury','Para quem foi a Washington e quer o outlet'],['','macys'],['noite','dyker']],tip:'Deixem as malas prontas hoje: amanhã a saída do hotel é às 8h45.'},
+ {c:'ny',dt:'2026-12-29',t:'Metrô até Newark e voo para Orlando',s:[['8:15',null,'Check-out'],['8:45','sher','Sair a pé até a estação Jay St–MetroTech (3 quadras)'],['8:55',null,'Metrô A ou C sentido Manhattan até 34 St–Penn Station, uns 25 min'],['9:30','penn','Trem NJ Transit até a estação Newark Liberty Airport, uns 30 min. Comprem no app NJ Transit: a tarifa já inclui o AirTrain'],['10:15',null,'AirTrain até o terminal, uns 10 min'],['10:30','ewr','Despachar as malas (limite: 11h)'],['13:10',null,'Voo para Orlando; chegada às 16:30']],tip:'O metrô tem escadas: com malas grandes, contem com isso. Se algo atrasar, um Uber do Brooklyn até Newark leva de 45 min a 1h15.'},
+ {c:'dc',dt:'2026-12-21',who:'Parte do grupo',t:'Ida a Washington: monumentos',s:[['4:10','sher','Sair a pé até a estação Jay St–MetroTech (3 quadras)'],['4:20',null,'Metrô A sentido Manhattan até 34 St–Penn Station, uns 30 min. De madrugada ele passa a cada 15 a 20 min'],['5:10','moyn','Moynihan Train Hall: vejam o portão no painel; o embarque abre uns 15 min antes'],['5:45',null,'Trem para Washington'],['9:30','union','Chegada'],['10:00','temple','De segunda a quinta, 9h–16h30'],['','wh'],['','tree'],['','wmon','Mirante com horário reservado'],['tarde','nmnh'],['16:50','lincoln','Pôr do sol'],['noite','fdr'],['','jeff']],tip:'Se o metrô não aparecer em 15 min, peguem um Uber ou táxi até a Moynihan (uns 25 min de madrugada). Tenham as passagens do trem no celular.'},
+ {c:'dc',dt:'2026-12-22',who:'Parte do grupo',t:'Museus, Capitol Hill e volta',s:[['10:00','nasm'],['','hirsh'],['almoço','eastern'],['tarde','capitol'],['','loc','Terça, até 17h'],['','botan'],['18:40','union','Na estação: o portão fecha 3 min antes do trem'],['19:12',null,'Trem de volta; chegada em NY por volta das 23h'],['23:00',null,'Metrô A ou C de 34 St–Penn Station até Jay St–MetroTech; ou Uber, uns 25 min']],tip:'Reservem antes: Ar e Espaço, tour do Capitólio e Biblioteca.'},
+ {c:'dc',who:'Se der tempo',t:'Extras',s:[['','gwmm'],['','gtown'],['','bens']]},
+ {c:'pa',dt:'2026-12-30',t:'Voo para o Panamá',s:[['10:30','mco','Chegar ao aeroporto: voo internacional, 3h antes para despachar com calma'],['13:39',null,'Voo para o Panamá'],['17:30','pty','Chegada; imigração, malas e Uber até o hotel levam de 1h a 1h30'],['noite','cinta','Passeio leve, se der']]},
+ {c:'pa',dt:'2026-12-31',t:'Canal, Casco Viejo e Réveillon',s:[['9:00','mira'],['almoço','albrook'],['','ancon'],['tarde','casco'],['','marisc'],['0:00','cinta','Fogos sobre a baía']],tip:'Na virada fica tudo lotado: combinem um ponto de encontro e como voltar.'},
+ {c:'pa',dt:'2027-01-01',t:'Panamá Viejo e volta para casa',s:[['8:30',null,'Check-out com as malas no carro'],['9:00','pviejo','Se estiver aberto no feriado; fica a uns 20 min do aeroporto'],['10:45',null,'Seguir para o aeroporto'],['11:15','pty','Despachar as malas (limite: 11h30)'],['15:28',null,'Voo para Florianópolis']],tip:'Se Panamá Viejo estiver fechado, a Calzada de Amador é uma alternativa, mas saiam de lá até 10h15, porque fica do outro lado da cidade.'},
+];
+const PER={or:['14 a 20 dez','Chegada no início da tarde do dia 14, com saída do aeroporto lá pelas 16h30. No dia 20, saída de casa às 6h45 para o voo. Programação dos parques ainda pode mudar.'],ny:['20 a 29 dez','Todos juntos, menos nos dias 21 e 22, quando parte do grupo vai a Washington. No dia 29 todos voam para Orlando saindo de Newark, em New Jersey.'],dc:['21 e 22 dez','Parte do grupo: trem às 5h45 do dia 21, chegada às 9h30, e volta às 19h12 do dia 22.'],pa:['30 dez a 1 jan','Voo de Orlando no dia 30 e volta para Florianópolis no dia 1º.']};
+
+const CAT={food:'tom halal adel artich joes katz chelsea eastern bens marisc',museum:'911 nypl moma amnh nmnh nga hirsh nasm loc temple gwmm',park:'pebble john bryant beth bow hline little wsq botan cinta amador prom',view:'summit dumbo owtc totr vessel esb ancon',shop:'woodbury apple wmt burl tjm ross bby dsp vino fmall albrook',fun:'barclays mk usf epic cw sw bg',bus:'union shut ewr mco moyn penn pty',bed:'sher quincy airbnb pahotel'};
+const catOf={};for(const k in CAT)CAT[k].split(' ').forEach(id=>catOf[id]=k);
+const IC={
+ food:'<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 1.5-3.5 4-3.5 7.5S15 15 17 15"/>',
+ museum:'<path d="M3 10h18M12 3l9 5H3zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/>',
+ park:'<path d="M12 22v-7M8 15h8M12 2 6 10h3l-4 5h14l-4-5h3z"/>',
+ view:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ shop:'<path d="M5 8h14l-1.2 13H6.2zM9 8V6a3 3 0 0 1 6 0v2"/>',
+ fun:'<path d="M3 9V6h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6zM14 6v12"/>',
+ bus:'<rect x="5" y="3" width="14" height="14" rx="2"/><path d="M5 11h14M8 21v-4M16 21v-4"/>',
+ bed:'<path d="M3 19V6M3 14h18v5M21 14a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="11" r="1.5"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'};
+const icon=(k,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]||IC.pin}</svg>`;
+const ARROW='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+const CHECK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+const NAV='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21 3 3 10.5l7.5 3 3 7.5z"/></svg>';
+
+// skylines, viewBox 0 0 200 90
+const SKY={
+ ny:(()=>{let r='';const b=[[0,40,18],[16,55,14],[29,34,16],[44,62,12],[70,50,14],[83,30,18],[100,58,13],[112,42,16],[127,66,12],[138,36,18],[155,52,15],[169,28,16],[184,46,16]];b.forEach(([x,h,w])=>r+=`<rect x="${x}" y="${90-h}" width="${w}" height="${h}"/>`);return `<g fill="#231a00" opacity=".22">${r}</g><g fill="#231a00" opacity=".38"><rect x="54" y="38" width="18" height="52"/><rect x="57" y="26" width="12" height="14"/><rect x="60" y="16" width="6" height="12"/><rect x="62" y="4" width="2" height="14"/></g>`})(),
+ dc:'<g fill="#fff" opacity=".22"><rect x="0" y="70" width="200" height="20"/></g><g fill="#fff" opacity=".4"><path d="M60 72h80v18H60z"/><path d="M72 72a28 26 0 0 1 56 0z"/><rect x="96" y="36" width="8" height="12"/><path d="M98 28h4v9h-4z"/><path d="M164 90V22l4-10 4 10v68z"/></g>',
+ or:'<g fill="none" stroke="#fff" stroke-width="3" opacity=".45"><path d="M0 80c30 0 40-50 70-50s30 40 50 40 20-30 40-30 25 30 40 30"/><circle cx="118" cy="44" r="16"/></g><g fill="#fff" opacity=".4"><path d="M24 90 28 52h3l3 38z"/><path d="M29 52c-10-6-20-4-26 2 8-2 16-2 26-2zm0 0c8-8 18-9 26-4-9 0-17 1-26 4zm0 0c-3-8-1-15 6-20-2 6-4 12-6 20zm0 0c-6-6-14-8-22-6 9 1 16 3 22 6z"/><circle cx="168" cy="22" r="10"/></g>',
+ pa:'<g fill="#fff" opacity=".22"><rect x="10" y="38" width="14" height="52"/><rect x="28" y="22" width="12" height="68"/><rect x="44" y="46" width="12" height="44"/><rect x="132" y="30" width="14" height="60"/><rect x="150" y="50" width="12" height="40"/><rect x="166" y="34" width="14" height="56"/></g><g fill="#fff" opacity=".4"><path d="M64 90V20l8-4v74zM76 90V28l7-5v67z"/><path d="M96 74h64l-8 10h-50z"/><rect x="110" y="62" width="30" height="12"/><rect x="116" y="54" width="10" height="8"/></g><path d="M0 86q12-5 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0V90H0z" fill="#fff" opacity=".35"/>'};
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const dest=p=>p.q||p.ll.join(',');
+const rota=p=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest(p))}&travelmode=${C[p.c].m}`;
+const ver=p=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.q||(p.t==='h'?p.ll.join(','):p.n+', '+C[p.c].full))}`;
+const short=n=>n.split(' (')[0].split(' – ')[0];
+const ext='target="_blank" rel="noopener"';
+
+let done={};
+try{done=JSON.parse(localStorage.getItem('vg-done')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('vg-done',JSON.stringify(done))}catch(e){}};
+
+function trajetos(st,c){
+  if(st.length<2)return[];
+  const mode=c==='or'||c==='pa'?'driving':'walking',out=[];
+  for(let i=0;i<st.length-1;i+=4){
+    const seg=st.slice(i,i+5),o=seg[0],de=seg[seg.length-1],w=seg.slice(1,-1);
+    out.push({u:`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(dest(o))}&destination=${encodeURIComponent(dest(de))}${w.length?'&waypoints='+encodeURIComponent(w.map(dest).join('|')):''}&travelmode=${mode}`,o:short(o.n),d:short(de.n),mode});
+  }
+  return out;
+}
+const trajBtns=(st,c,cls='')=>{const t=trajetos(st,c);return t.map((x,i)=>`<a class="btn ${cls}" href="${esc(x.u)}" ${ext}>${NAV}${t.length>1?`Trecho ${i+1}: ${esc(x.o)} → ${esc(x.d)}`:(x.mode==='walking'?'Trajeto a pé no Maps':'Trajeto de carro no Maps')}</a>`).join('')};
+
+function cities(cur){
+  document.getElementById('cities').innerHTML=ORDER.map(c=>{const n=P.filter(p=>p.c===c&&p.t!=='h').length;
+    return `<a class="city ${c}" href="#${C[c].h}" style="${cv(c)}" ${cur===c?'aria-current="page"':''}><b>${C[c].n}</b><span>${PER[c][0]}<em> · ${n} lugares</em></span><svg viewBox="0 0 200 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${SKY[c]}</svg></a>`}).join('');
+}
+function tabs(cur){
+  const items=[['dias','Dias',null],...ORDER.map(c=>[C[c].h,C[c].n,c])];
+  document.getElementById('tabs').innerHTML=items.map(([h,n,c])=>`<a href="#${h}" ${h===cur?'aria-current="page"':''} ${c?`style="${cv(c)}"`:''}>${c?'<i></i>':''}${n}</a>`).join('');
+}
+const WD=['dom.','seg.','ter.','qua.','qui.','sex.','sáb.'],MO=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const todayS=ymd(new Date());
+
+function dayCard(d,i){
+  const c=d.c,pts=d.s.map(s=>byId[s[1]]).filter(Boolean);
+  const lis=d.s.map(([t,id,note],k)=>{const p=byId[id];const sub=[t?`<span class="t">${esc(t)}</span>`:'',note?esc(note):''].filter(Boolean).join(' · ');
+    if(!p)return `<li><div class="stop plain"><span class="n">${k+1}</span><span><b>${esc(note)}</b>${t?`<small><span class="t">${esc(t)}</span></small>`:''}</span><i></i></div></li>`;
+    return `<li><a class="stop" href="${esc(rota(p))}" ${ext}><span class="n">${k+1}</span><span><b>${esc(p.n)}</b>${sub?`<small>${sub}</small>`:''}</span>${ARROW}</a></li>`}).join('');
+  const walk=c==='or'?'':trajBtns(pts.filter(p=>p.t!=='h'),c,'wide');
+  let num,meta;
+  if(d.dt){const x=pd(d.dt);num=`<span class="num date"><b>${x.getDate()}</b>${MO[x.getMonth()]}</span>`;meta=`${WD[x.getDay()]} · ${pts.length} ${pts.length>1?'paradas':'parada'}`}
+  else{num=`<span class="num">${i}</span>`;meta=`${c==='or'?'Opção':'Sugestão'} · ${pts.length} ${pts.length>1?'paradas':'parada'}`}
+  return `<article class="day ${c}${d.dt===todayS?' today':''}" style="${cv(c)}"><header>${num}<div><h3>${esc(d.t)}</h3><small>${meta}${d.who?` <span class="who">${esc(d.who)}</span>`:''}</small></div></header><ol class="stops">${lis}</ol>${d.tip?`<p class="tip">${esc(d.tip)}</p>`:''}${walk?`<footer>${walk}</footer>`:'<div style="height:12px"></div>'}</article>`;
+}
+
+function banner(){
+  const first='2026-12-14',last='2027-01-01';
+  const td=D.filter(d=>d.dt===todayS);
+  if(todayS<first){const n=Math.round((pd(first)-pd(todayS))/864e5);return `<div class="banner" style="${cv('or')}"><b>Faltam ${n} ${n===1?'dia':'dias'}</b><span>A viagem começa em Orlando no fim da tarde de 14 de dezembro.</span></div>`}
+  if(todayS>last)return '';
+  if(td.length)return `<div class="sec"><span class="dot" style="${cv(td[0].c)}"></span><h2>Hoje</h2></div><div class="days">${td.map(d=>dayCard(d)).join('')}</div>`;
+  if(todayS<'2026-12-20')return `<div class="banner" style="${cv('or')}"><b>Hoje: dia livre em Orlando</b><span>Escolham uma das opções abaixo.</span></div>`;
+  return '';
+}
+
+function viewDays(){
+  return banner()+ORDER.map(c=>{
+    let k=0;const ds=D.filter(d=>d.c===c).sort((a,b)=>{const x=a.dt||'9',y=b.dt||'9';return x<y?-1:x>y?1:0});
+    return `<div class="sec" style="${cv(c)}"><span class="dot"></span><h2>${C[c].n}</h2><span class="range">${PER[c][0]}</span><a href="#${C[c].h}">Todos os lugares →</a><p>${esc(PER[c][1])}</p></div><div class="days">`+
+    ds.map(d=>dayCard(d,d.dt?0:++k)).join('')+`</div>`;
+  }).join('');
+}
+
+function card(p){
+  return `<article class="pl ${p.c}${done[p.id]?' done':''}" style="${cv(p.c)}">
+    <span class="ic">${icon(catOf[p.id])}</span>
+    <span class="nm">${esc(p.n)}${p.t==='s'?'<span class="kind s">Sugestão</span>':p.t==='h'?'<span class="kind">Hospedagem</span>':''}</span>
+    ${p.d?`<p>${esc(p.d)}</p>`:''}
+    <div class="acts"><a class="btn pri" href="${esc(rota(p))}" ${ext}>${NAV}Rota</a><a class="btn" href="${esc(ver(p))}" ${ext}>Ver no mapa</a>
+    <label class="chk" title="Visitado"><input type="checkbox" data-id="${p.id}" aria-label="Visitado: ${esc(p.n)}" ${done[p.id]?'checked':''}>${CHECK}</label></div>
+  </article>`;
+}
+
+function viewCity(c){
+  return Z.filter(z=>z[0].startsWith(c)).map(([id,name,desc])=>{
+    const ps=P.filter(p=>p.z===id);
+    return `<section class="zone"><div class="sec" style="${cv(c)}"><span class="dot"></span><h2>${esc(name)}</h2>${desc?`<p>${esc(desc)}</p>`:''}</div>${ps.length>1&&!id.endsWith('-h')?`<div class="walk" style="${cv(c)}">${trajBtns(ps.filter(p=>p.t!=='h'),c)}</div>`:''}<div class="grid">${ps.map(card).join('')}</div></section>`}).join('');
+}
+
+function viewSearch(q){
+  const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  const k=norm(q),hits=P.filter(p=>norm(p.n+' '+(p.d||'')+' '+C[p.c].n).includes(k));
+  return hits.length?`<div class="sec"><h2>${hits.length} resultado${hits.length>1?'s':''}</h2></div><div class="grid">${hits.map(card).join('')}</div>`:`<p class="empty">Nada encontrado para “${esc(q)}”.</p>`;
+}
+
+const main=document.getElementById('main'),qi=document.getElementById('q');
+function render(){
+  let h=location.hash.slice(1);if(!(h in SLUG))h='dias';
+  const q=qi.value.trim();
+  tabs(q?'':h);cities(q?null:SLUG[h]);
+  main.innerHTML=q?viewSearch(q):(SLUG[h]?viewCity(SLUG[h]):viewDays());
+}
+main.addEventListener('change',e=>{
+  const id=e.target.dataset?.id;if(!id)return;
+  if(e.target.checked)done[id]=1;else delete done[id];
+  save();e.target.closest('.pl').classList.toggle('done',e.target.checked);
+});
+qi.addEventListener('input',render);
+document.getElementById('tabs').addEventListener('click',()=>{if(qi.value){qi.value='';setTimeout(render)}});
+window.addEventListener('hashchange',()=>{render();main.scrollIntoView()});
+render();
+}
+</script>
+</body>
+</html>
