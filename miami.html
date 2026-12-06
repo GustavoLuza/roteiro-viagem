@@ -67,7 +67,11 @@ svg{display:block}
 .tips{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:18px;margin-bottom:40px;display:grid;gap:8px;font-size:14px;color:var(--mute)}
 .tips h3{margin:0;font-family:"Bebas Neue","Plus Jakarta Sans",sans-serif;font-size:22px;letter-spacing:.03em;color:var(--ink)}
 .tips ul{margin:0;padding-left:18px;display:grid;gap:6px}
-@media(max-width:560px){.pt{grid-template-columns:1fr}.body{grid-column:1}.pt-head{align-items:center}}
+.jump{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);margin-bottom:16px}
+.jump-in{display:flex;gap:6px;overflow-x:auto;padding:10px max(16px,4vw);max-width:980px;margin:0 auto;scrollbar-width:none}
+.jump-in a{flex:none;min-width:38px;height:38px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-family:"Bebas Neue","Plus Jakarta Sans",sans-serif;font-size:18px;letter-spacing:.04em;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.jump-in a:hover,.jump-in a:active{border-color:var(--c);color:var(--c)}
+@media(max-width:600px){.pt{grid-template-columns:42px minmax(0,1fr);padding:14px}.letter{width:42px;height:42px;font-size:24px}.body{grid-column:1/-1}.acts .pri{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -105,7 +109,9 @@ svg{display:block}
     <button type="button" id="todoBtn" aria-pressed="false">Só pendentes</button>
     <span class="prog" id="prog">0/11 concluídos</span>
   </div>
-
+</div>
+<nav class="jump" aria-label="Atalho por ponto"><div class="jump-in" id="jump"></div></nav>
+<div class="wrap">
   <section class="routes" id="routes"></section>
   <main class="list" id="list"></main>
 
@@ -269,6 +275,7 @@ function updateLive(){
   document.getElementById('livePill').textContent=parts.join(' · ');
 }
 
+document.getElementById('jump').innerHTML=PTS.map(p=>`<a href="#pt-${p.id}">${p.id}</a>`).join('');
 document.getElementById('routes').innerHTML=`<h3>Trajeto completo de carro no Google Maps</h3><p>Dividido em 3 trechos para o app do celular aceitar todas as paradas na ordem exata (A–K):</p>`+
   TRECHOS.map(t=>`<a class="btn" href="${esc(trechoUrl(t.pts))}" ${ext}>${NAV}<span><strong>${esc(t.title)}</strong><br><small style="color:var(--mute);font-weight:500">${esc(t.sub)}</small></span></a>`).join('');
 
@@ -276,7 +283,7 @@ function render(){
   const vis=PTS.filter(p=>done[p.id]).length;
   document.getElementById('prog').textContent=`${vis}/${PTS.length} concluídos`;
   const items=PTS.filter(p=>!onlyTodo||!done[p.id]);
-  document.getElementById('list').innerHTML=items.length?items.map(p=>`<article class="pt${done[p.id]?' done':''}">
+  document.getElementById('list').innerHTML=items.length?items.map(p=>`<article id="pt-${p.id}" class="pt${done[p.id]?' done':''}">
     <div class="letter">${p.id}</div>
     <div class="pt-head">
       <div>
