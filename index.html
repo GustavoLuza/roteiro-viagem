@@ -143,7 +143,7 @@ footer.f{color:var(--mute);font-size:14px;padding:8px 0 48px}
 {
 const C={or:{n:'Orlando',h:'orlando',m:'driving',full:'Orlando, FL',tz:'America/New_York',ll:[28.5383,-81.3792]},ny:{n:'Nova York',h:'nova-york',m:'transit',full:'New York, NY',tz:'America/New_York',ll:[40.7128,-74.006]},dc:{n:'Washington',h:'washington',m:'transit',full:'Washington, DC',tz:'America/New_York',ll:[38.9072,-77.0369]},pa:{n:'Panamá',h:'panama',m:'driving',full:'Ciudad de Panamá',tz:'America/Panama',ll:[8.9824,-79.5199]}};
 const RT={
-  or:[['Filas parques (@RideRadar_helpbot)','https://t.me/RideRadar_helpbot'],['Trânsito ao vivo','https://www.google.com/maps/@28.48,-81.43,11z/data=!5m1!1e1'],['Voos MCO','https://www.google.com/search?q=MCO+Orlando+airport+flight+status']],
+  or:[['Trânsito ao vivo','https://www.google.com/maps/@28.48,-81.43,11z/data=!5m1!1e1'],['Voos MCO','https://www.google.com/search?q=MCO+Orlando+airport+flight+status']],
   ny:[['Metrô ao vivo (MTA)','https://new.mta.info/'],['NJ Transit','https://www.njtransit.com/service-advisories'],['Voos EWR / JFK / LGA','https://www.google.com/search?q=EWR+airport+flight+status']],
   dc:[['Metrô ao vivo (WMATA)','https://www.wmata.com/service/status/'],['Trens Amtrak','https://www.amtrak.com/track-your-train.html'],['Trânsito ao vivo','https://www.google.com/maps/@38.895,-77.036,13z/data=!5m1!1e1']],
   pa:[['Trânsito ao vivo','https://www.google.com/maps/@8.99,-79.52,12z/data=!5m1!1e1'],['Voos PTY (Tocumen)','https://www.google.com/search?q=PTY+Tocumen+airport+flight+status']]
@@ -383,12 +383,14 @@ const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const todayS=ymd(new Date());
 
+const PARKS=new Set(['usf','epic','sw','bg','mk']),BOT='https://t.me/RideRadar_helpbot';
 function dayCard(d,i){
   const c=d.c,pts=d.s.map(s=>byId[s[1]]).filter(Boolean);
   const lis=d.s.map(([t,id,note],k)=>{const p=byId[id];const sub=[t?`<span class="t">${esc(t)}</span>`:'',note?esc(note):''].filter(Boolean).join(' · ');
     if(!p)return `<li><div class="stop plain"><span class="n">${k+1}</span><span><b>${esc(note)}</b>${t?`<small><span class="t">${esc(t)}</span></small>`:''}</span><i></i></div></li>`;
     return `<li><a class="stop" href="${esc(rota(p))}" ${ext}><span class="n">${k+1}</span><span><b>${esc(p.n)}</b>${sub?`<small>${sub}</small>`:''}</span>${ARROW}</a></li>`}).join('');
-  const walk=c==='or'?'':trajBtns(pts.filter(p=>p.t!=='h'),c,'wide');
+  const parkBtn=d.s.some(s=>PARKS.has(s[1]))?`<a class="btn wide" href="${BOT}" ${ext}>🎢 Acompanhar filas (@RideRadar_helpbot) ↗</a>`:'';
+  const walk=(c==='or'?'':trajBtns(pts.filter(p=>p.t!=='h'),c,'wide'))+parkBtn;
   let num,meta;
   if(d.dt){const x=pd(d.dt);num=`<span class="num date"><b>${x.getDate()}</b>${MO[x.getMonth()]}</span>`;meta=`${WD[x.getDay()]} · ${pts.length} ${pts.length>1?'paradas':'parada'}`}
   else{num=`<span class="num">${i}</span>`;meta=`${c==='or'?'Opção':'Sugestão'} · ${pts.length} ${pts.length>1?'paradas':'parada'}`}
@@ -419,7 +421,7 @@ function card(p){
     <span class="nm">${esc(p.n)}${p.t==='s'?'<span class="kind s">Sugestão</span>':p.t==='h'?'<span class="kind">Hospedagem</span>':''}</span>
     ${p.d?`<p>${esc(p.d)}</p>`:''}
     <div class="acts"><a class="btn pri" href="${esc(rota(p))}" ${ext}>${NAV}Rota</a><a class="btn" href="${esc(ver(p))}" ${ext}>Ver no mapa</a>
-    <label class="chk" title="Visitado"><input type="checkbox" data-id="${p.id}" aria-label="Visitado: ${esc(p.n)}" ${done[p.id]?'checked':''}>${CHECK}</label></div>
+    <label class="chk" title="Visitado"><input type="checkbox" data-id="${p.id}" aria-label="Visitado: ${esc(p.n)}" ${done[p.id]?'checked':''}>${CHECK}</label>${PARKS.has(p.id)?`<a class="btn wide" href="${BOT}" ${ext} style="justify-content:center;text-align:center">🎢 Acompanhar filas ↗</a>`:''}</div>
   </article>`;
 }
 
