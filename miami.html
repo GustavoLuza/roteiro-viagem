@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roteiro Miami · Vice City (A–K)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0c0e12);--ink:light-dark(#12151a,#eef0f4);--mute:light-dark(#5f6672,#98a0ad);--line:light-dark(#e2e5ea,#232831);--card:light-dark(#ffffff,#151920);--soft:light-dark(#eef0f3,#1c2129);--sh:light-dark(0 1px 2px #0000000d,0 4px 16px #00000010,0 1px 2px #0006);--c:#e84393;--c2:#00cec9;--pk:#0f8f8a;--cur:#f59e0b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(16px,4vw)}
+.hero{padding:clamp(24px,5vw,44px) 0 18px}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.hero h1{margin:0;font-size:clamp(30px,5.5vw,46px);font-weight:800;line-height:1.05;letter-spacing:-.03em}
+.hero p{margin:8px 0 0;color:var(--mute);font-size:16px;max-width:62ch}
+.theme-btn{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:var(--sh)}
+.banner{margin-top:18px;padding:18px 20px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#e84393,#6c5ce7 55%,#00b894);box-shadow:var(--sh);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.banner b{font-size:20px;font-weight:800;display:block}
+.banner span{font-size:14px;opacity:.92}
+.live-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#ffffff24;backdrop-filter:blur(6px);font-size:13.5px;font-weight:700;white-space:nowrap}
+.rt{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.rt a,.rt button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:700 13.5px/1.2 "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.rt button[aria-pressed="true"]{background:var(--c);border-color:transparent;color:#fff}
+.prog{font-size:14px;font-weight:700;color:var(--mute);margin-left:auto;align-self:center}
+.list{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-bottom:28px}
+.pt{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:16px 18px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 14px;position:relative;transition:opacity .2s}
+.pt.done{opacity:.58}
+.pt.done h2{text-decoration:line-through}
+.letter{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;background:linear-gradient(150deg,var(--c),#6c5ce7)}
+.pt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pt-head h2{margin:0;font-size:19px;font-weight:800;line-height:1.2}
+.pt-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:13.5px;font-weight:700;color:var(--mute)}
+.time{color:var(--c);font-weight:800}
+.vice{padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 15%,transparent);color:light-dark(#b8236b,#ff79c6);font-size:12px;font-weight:700}
+.chk{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;background:var(--card);color:var(--mute)}
+.chk input{position:absolute;opacity:0;pointer-events:none}
+.chk:has(input:checked){background:var(--c);border-color:transparent;color:#fff}
+.body{grid-column:2;display:grid;gap:10px}
+.desc{margin:0;font-size:15px;color:var(--ink)}
+.sub{padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px;display:grid;gap:6px}
+.sub b{font-weight:800}
+.sub-links{display:flex;flex-wrap:wrap;gap:8px}
+.sub-links a{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700}
+.box{padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:1.45;border-left:3px solid var(--pk);background:color-mix(in srgb,var(--pk) 9%,transparent)}
+.box.cur{border-left-color:var(--cur);background:color-mix(in srgb,var(--cur) 10%,transparent)}
+.box b{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;font-weight:700;font-size:14.5px;line-height:1.25;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--c);border-color:transparent;color:#fff}
+.btn svg{flex:none}
+.routes{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:18px;margin-bottom:24px;display:grid;gap:10px}
+.routes h3{margin:0;font-size:18px;font-weight:800}
+.routes p{margin:0;font-size:14px;color:var(--mute)}
+.routes .btn{width:100%;border-radius:14px;justify-content:flex-start;text-align:left;padding:10px 14px;white-space:normal}
+.tips{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:18px;margin-bottom:40px;display:grid;gap:8px;font-size:14px;color:var(--mute)}
+.tips h3{margin:0;font-size:17px;font-weight:800;color:var(--ink)}
+.tips ul{margin:0;padding-left:18px;display:grid;gap:6px}
+@media(max-width:560px){.pt{grid-template-columns:1fr}.body{grid-column:1}.pt-head{align-items:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <h1>Miami · Vice City (A–K)</h1>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro"></button>
+    </div>
+    <p>Roteiro bate-volta de carro saindo de Kissimmee (08h30 às 18h00), na ordem exata de A até K — com estacionamentos fáceis, paradas a pé e curiosidades locais e de Vice City.</p>
+    <div class="banner">
+      <div>
+        <b>11 pontos · 08h30 às 18h00</b>
+        <span>Saída de Kissimmee bem cedo (~3h30 pela Florida's Turnpike) · Retorno após Wynwood às 18h</span>
+      </div>
+      <span class="live-pill" id="livePill">🕒 --:--</span>
+    </div>
+  </section>
+
+  <div class="rt">
+    <a href="https://www.google.com/maps/@25.774,-80.19,12z/data=!5m1!1e1" target="_blank" rel="noopener">⚡ Trânsito ao vivo Miami ↗</a>
+    <a href="https://www.paybyphone.com/" target="_blank" rel="noopener">🅿️ App PayByPhone ↗</a>
+    <a href="https://www.parkmobile.io/" target="_blank" rel="noopener">🅿️ App ParkMobile ↗</a>
+    <button type="button" id="todoBtn" aria-pressed="false">Só pendentes</button>
+    <span class="prog" id="prog">0/11 concluídos</span>
+  </div>
+
+  <section class="routes" id="routes"></section>
+  <main class="list" id="list"></main>
+
+  <section class="tips">
+    <h3>Dicas rápidas de carro &amp; pedágios em Miami</h3>
+    <ul>
+      <li><strong>Pedágios (SunPass / Toll-by-Plate):</strong> a Florida's Turnpike e a ponte Rickenbacker (Ponto H) são eletrônicos. Verifique se o carro alugado tem SunPass ativo para evitar taxas administrativas extras por dia.</li>
+      <li><strong>Estacionamento na rua:</strong> Miami Beach usa principalmente o app <strong>PayByPhone</strong> e Downtown/Brickell/Wynwood usam <strong>PayByPhone</strong> ou <strong>ParkMobile</strong>. Sempre confira a placa da zona no poste.</li>
+      <li><strong>Não deixe nada à vista no carro:</strong> especialmente perto de Bayside, Little Havana e Wynwood — guarde mochilas e compras no porta-malas antes de chegar ao estacionamento.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+{
+const NAV='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>';
+const PIN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+const CHECK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+const ext='target="_blank" rel="noopener"';
+
+const PTS=[
+  {
+    id:'A', time:'08h30 – 09h35', mode:'Carro + caminhada',
+    name:'Ocean Drive e South Beach', vice:'Shore Drive / Ocean Beach',
+    q:'Ocean Drive & 10th St, Miami Beach, FL 33139',
+    desc:'Chegue cedo para estacionar com facilidade, curtir o visual da praia e caminhar pelo trecho Art Déco clássico.',
+    subs:[
+      ['Hotel Breakwater South Beach (Boardwalk Hotel)', '940 Ocean Dr, Miami Beach, FL'],
+      ['Hotel Victor South Beach (Hotel Dixon)', '1144 Ocean Dr, Miami Beach, FL']
+    ],
+    park:'Garagem Municipal 7th St (210 7th St) ou 12th St Garage (12th St & Drexel Ave) — muito mais baratas e seguras que valet na Ocean Drive (~US$ 2–4/h).',
+    parkQ:'210 7th St, Miami Beach, FL 33139',
+    cur:'A Ocean Drive concentra mais de 800 prédios Art Déco dos anos 1920–40. Entre a 9th e a 11th St fica a antiga mansão de Gianni Versace (Casa Casuarina), bem ao lado do Hotel Victor.'
+  },
+  {
+    id:'B', time:'09h35 – 10h00', mode:'Na própria Ocean Drive',
+    name:'The Colony Hotel', vice:'Fachada clássica de Vice City',
+    q:'The Colony Hotel, 736 Ocean Dr, Miami Beach, FL 33139',
+    desc:'Fachada Art Déco icônica na altura da rua 7, parada obrigatória para fotos da manhã.',
+    park:'Mantenha o carro onde estacionou no Ponto A (fica a 2–3 minutos a pé da 7th St Garage).',
+    cur:'Construído em 1935, é o letreiro neon mais fotografado de South Beach e aparece praticamente idêntico nos trailers de GTA VI / Vice City.'
+  },
+  {
+    id:'C', time:'10h10 – 10h40', mode:'Carro + caminhada curta',
+    name:'South Pointe Park', vice:'Ponta sul de Ocean Beach',
+    q:'South Pointe Park, 1 Washington Ave, Miami Beach, FL 33139',
+    desc:'Vista do píer, praia e dos navios gigantes saindo pelo canal antes de deixar a ilha.',
+    park:'Estacionamento do próprio South Pointe Park (entrada pela Washington Ave) ou vagas com parquímetro na Washington Ave (PayByPhone).',
+    parkQ:'South Pointe Park Parking, 1 Washington Ave, Miami Beach, FL',
+    cur:'Do píer dá para ver de perto a exclusiva Fisher Island — ilha acessível apenas por balsa privada ou helicóptero, um dos CEPs mais caros dos EUA.'
+  },
+  {
+    id:'D', time:'10h50 – 11h05', mode:'Volta de carro',
+    name:'Star Island', vice:'Starfish Island',
+    q:'Star Island Dr, Miami Beach, FL 33139',
+    desc:'Volta rápida pelo circuito oval da ilha das mansões sem precisar descer do carro.',
+    park:'Sem parada necessária: apenas passe pela guarita (rua pública, basta dirigir devagar) e contorne o anel oval.',
+    cur:'Ilha artificial criada em 1922. Já teve casas de Gloria Estefan, Shaquille O\'Neal, Rosie O\'Donnell e inspira diretamente a Starfish Island do GTA.'
+  },
+  {
+    id:'E', time:'11h10 – 11h30', mode:'Travessia de carro',
+    name:'Port Miami Tunnel e Porto de Miami', vice:'Port Vice City',
+    q:'Port Miami Tunnel, Miami, FL',
+    desc:'Atravesse o túnel subaquático gratuito por baixo da baía, passe ao lado dos navios de cruzeiro gigantes e saia pela ponte do porto direto no centro.',
+    park:'Trecho panorâmico de carro (sem parada). Na saída da ponte Port Blvd vocês já caem direto na Biscayne Blvd ao lado do Ponto F.',
+    cur:'O Porto de Miami é conhecido como a "Capital Mundial dos Cruzeiros". O túnel foi inaugurado em 2014 e passa a ~36 metros abaixo do canal marítimo.'
+  },
+  {
+    id:'F', time:'11h40 – 13h10', mode:'Carro + almoço e caminhada',
+    name:'Bayside Marketplace', vice:'Shoreline Market',
+    q:'Bayside Marketplace, 401 Biscayne Blvd, Miami, FL 33132',
+    desc:'Parada principal para almoçar à beira da baía e ver a roda-gigante Skyviews Miami e a marina.',
+    subs:[
+      ['Kaseya Center (Sahara Arena)', '601 Biscayne Blvd, Miami, FL'],
+      ['Bayfront Park (Shoreline Park)', '301 Biscayne Blvd, Miami, FL']
+    ],
+    park:'Garagem coberta oficial do próprio Bayside Marketplace (entrada pela Biscayne Blvd com NE 4th St) — prática, coberta e colada nas lojas.',
+    parkQ:'Bayside Marketplace Garage, 401 Biscayne Blvd, Miami, FL',
+    cur:'A roda-gigante Skyviews Miami tem 54 m de altura com gôndolas climatizadas. Ao lado fica o Kaseya Center, casa do Miami Heat (NBA).'
+  },
+  {
+    id:'G', time:'13h20 – 13h50', mode:'Carro',
+    name:'Brickell', vice:'Tequesta',
+    q:'Brickell Ave & SE 8th St, Miami, FL 33131',
+    desc:'Passeio rápido de carro pela região moderna dos arranha-céus e pelas pontes sobre o Miami River.',
+    park:'Passeio panorâmico de carro pela Brickell Ave (se quiserem parar para um café rápido, a garagem do Brickell City Centre é enorme e bem sinalizada).',
+    cur:'Brickell é o segundo maior centro financeiro dos EUA depois de Wall Street. Quando um barco alto passa pelo Miami River, a ponte levadiça da Brickell Ave sobe e para o trânsito por alguns minutos.'
+  },
+  {
+    id:'H', time:'14h00 – 14h25', mode:'Carro + parada para fotos',
+    name:'Hobie Island Beach Park', vice:'Horizonte de Vice City',
+    q:'Hobie Island Beach Park, Rickenbacker Causeway, Miami, FL 33149',
+    desc:'Parada curta para tirar a foto panorâmica clássica do mar com todo o skyline de Downtown e Brickell ao fundo.',
+    park:'Estacionamento gratuito ao longo da faixa de areia da própria Rickenbacker Causeway (atenção: há pedágio eletrônico ao entrar na ponte sentido Key Biscayne).',
+    cur:'É o ponto favorito dos fotógrafos locais para capturar o skyline inteiro de Miami espelhado na Baía de Biscayne — e também ponto clássico de windsurf.'
+  },
+  {
+    id:'I', time:'14h45 – 15h50', mode:'Carro + caminhada',
+    name:'BALL & CHAIN (Little Havana)', vice:'Trouble & Strife / Little Cuba',
+    q:'Ball & Chain, 1513 SW 8th St, Miami, FL 33135',
+    desc:'Parada no meio da tarde na Calle Ocho para curtir o clima cubano, cafecito, música ao vivo e o pátio com palco em formato de abacaxi.',
+    subs:[
+      ['Domino Park (aberto até as 18h)', 'Maximo Gomez Park, 801 SW 15th Ave, Miami, FL']
+    ],
+    park:'Lote municipal na SW 8th St com SW 14th Ave ou vagas na rua pela SW 15th Ave (PayByPhone). Evite estacionar em vagas marcadas apenas para moradores nas ruas residenciais atrás.',
+    parkQ:'801 SW 15th Ave, Miami, FL 33135',
+    cur:'Inaugurado em 1935, o Ball & Chain já recebeu lendas como Billie Holiday e Count Basie. Bem na frente, a sorveteria Azucar Ice Cream tem sabores cubanos famosos como "Abuela Maria" (goiaba + cream cheese).'
+  },
+  {
+    id:'J', time:'16h05 – 16h20', mode:'Passada rápida de carro/fotos',
+    name:'E11EVEN MIAMI', vice:'NINE1NINE',
+    q:'E11EVEN Miami, 29 NE 11th St, Miami, FL 33132',
+    desc:'Parada rápida apenas para fotos da fachada iluminada no coração do distrito noturno.',
+    subs:[
+      ['CLUB SPACE (The Vault) — mesmo quarteirão', '34 NE 11th St, Miami, FL 33132']
+    ],
+    park:'Como é apenas foto rápida, um passageiro pode clicar ou parar rapidamente na NE 11th St se houver vaga livre (à tarde a rua costuma ser tranquila, mas tem fiscalização rígida de guincho).',
+    cur:'A E11EVEN funciona 24 horas por dia e o vizinho Club Space é famoso mundialmente pelas festas no terraço que atravessam o amanhecer — ambos aparecem recriados no universo de Vice City.'
+  },
+  {
+    id:'K', time:'16h30 – 17h55', mode:'Carro + caminhada · destino final',
+    name:'Wynwood Walls', vice:'Stockyard',
+    q:'Wynwood Walls, 2516 NW 2nd Ave, Miami, FL 33127',
+    desc:'Murais gigantes a céu aberto (fecha às 18h30). Saindo perto das 18h, vocês já estarão colados no acesso à rodovia para voltar a Kissimmee.',
+    park:'Wynwood Garage (321 NW 26th St) ou 2nd Ave Garage (2650 NW 2nd Ave) — práticos e seguros, a 1–2 minutos a pé da entrada dos murais.',
+    parkQ:'321 NW 26th St, Miami, FL 33127',
+    cur:'Antigo bairro de galpões industriais transformado em museu de arte urbana a céu aberto em 2009 por Tony Goldman. Ao redor, a NW 2nd Ave tem cafés, lojinhas e a famosa doceria Fireman Derek\'s Bake Shop.'
+  }
+];
+
+const TRECHOS=[
+  {title:'Trecho 1 (Manhã): A → B → C → D → E',sub:'Ocean Drive até o Túnel do Porto de Miami',pts:['A','B','C','D','E']},
+  {title:'Trecho 2 (Almoço/Tarde): E → F → G → H → I',sub:'Porto até Bayside, Brickell, Hobie Island e Little Havana',pts:['E','F','G','H','I']},
+  {title:'Trecho 3 (Fim de tarde): I → J → K',sub:'Little Havana até E11EVEN e Wynwood Walls',pts:['I','J','K']}
+];
+
+const byId=Object.fromEntries(PTS.map(p=>[p.id,p]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const rota=q=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}&travelmode=driving`;
+const ver=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+const trechoUrl=ids=>{
+  const o=byId[ids[0]],d=byId[ids[ids.length-1]],w=ids.slice(1,-1).map(id=>byId[id].q);
+  return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(o.q)}&destination=${encodeURIComponent(d.q)}&waypoints=${encodeURIComponent(w.join('|'))}&travelmode=driving`;
+};
+
+let done={};try{done=JSON.parse(localStorage.getItem('miami-done')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('miami-done',JSON.stringify(done))}catch(e){}};
+let onlyTodo=false,wx=null;
+
+const tb=document.getElementById('themeBtn');
+const isDark=()=>{const c=document.documentElement.dataset.theme;return c?c==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+const syncTheme=()=>{const d=isDark();tb.innerHTML=d?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';tb.title=d?'Mudar para tema claro':'Mudar para tema escuro'};
+try{const st=localStorage.getItem('vg-theme');if(st==='light'||st==='dark')document.documentElement.dataset.theme=st}catch(e){}
+syncTheme();
+tb.addEventListener('click',()=>{const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('vg-theme',n)}catch(e){}syncTheme()});
+
+const wxIcon=c=>c===0?'☀️':c<=3?'⛅':c<=48?'🌫️':c<=67?'🌧️':c<=82?'🌦️':'⛈️';
+function updateLive(){
+  let tm='';try{tm=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(e){}
+  const parts=[tm?`🕒 Miami ${tm}`:'',wx?`${wxIcon(wx.code)} ${wx.t}° (${wx.min}°–${wx.max}°)`:''].filter(Boolean);
+  document.getElementById('livePill').textContent=parts.join(' · ');
+}
+
+document.getElementById('routes').innerHTML=`<h3>Trajeto completo de carro no Google Maps</h3><p>Dividido em 3 trechos para o app do celular aceitar todas as paradas na ordem exata (A–K):</p>`+
+  TRECHOS.map(t=>`<a class="btn" href="${esc(trechoUrl(t.pts))}" ${ext}>${NAV}<span><strong>${esc(t.title)}</strong><br><small style="color:var(--mute);font-weight:500">${esc(t.sub)}</small></span></a>`).join('');
+
+function render(){
+  const vis=PTS.filter(p=>done[p.id]).length;
+  document.getElementById('prog').textContent=`${vis}/${PTS.length} concluídos`;
+  const items=PTS.filter(p=>!onlyTodo||!done[p.id]);
+  document.getElementById('list').innerHTML=items.length?items.map(p=>`<article class="pt${done[p.id]?' done':''}">
+    <div class="letter">${p.id}</div>
+    <div class="pt-head">
+      <div>
+        <h2>${esc(p.name)}</h2>
+        <div class="pt-meta"><span class="time">${esc(p.time)}</span><span>· ${esc(p.mode)}</span><span class="vice">${esc(p.vice)}</span></div>
+      </div>
+      <label class="chk" title="Concluído"><input type="checkbox" data-id="${p.id}" ${done[p.id]?'checked':''}>${CHECK}</label>
+    </div>
+    <div class="body">
+      <p class="desc">${esc(p.desc)}</p>
+      ${p.subs?`<div class="sub"><b>A pé na mesma parada:</b><div class="sub-links">${p.subs.map(([n,q])=>`<a href="${esc(rota(q))}" ${ext}>🚶 ${esc(n)} ↗</a>`).join('')}</div></div>`:''}
+      <div class="box"><b>🅿️ Estacionamento</b>${esc(p.park)}</div>
+      <div class="box cur"><b>✨ Curiosidade local &amp; Vice City</b>${esc(p.cur)}</div>
+      <div class="acts">
+        <a class="btn pri" href="${esc(rota(p.q))}" ${ext}>${NAV}Ir para Ponto ${p.id}</a>
+        ${p.parkQ?`<a class="btn" href="${esc(rota(p.parkQ))}" ${ext}>🅿️ Ir pro estacionamento</a>`:''}
+        <a class="btn" href="${esc(ver(p.q))}" ${ext}>${PIN}Ver no mapa</a>
+      </div>
+    </div>
+  </article>`).join(''):`<p style="text-align:center;color:var(--mute);padding:32px 0">Todos os 11 pontos de Miami já foram concluídos! 🎉</p>`;
+}
+
+document.getElementById('list').addEventListener('change',e=>{
+  const id=e.target.dataset?.id;if(!id)return;
+  if(e.target.checked)done[id]=1;else delete done[id];
+  save();render();
+});
+document.getElementById('todoBtn').addEventListener('click',e=>{
+  onlyTodo=!onlyTodo;
+  e.currentTarget.setAttribute('aria-pressed',String(onlyTodo));
+  render();
+});
+
+updateLive();
+render();
+fetch('https://api.open-meteo.com/v1/forecast?latitude=25.7617&longitude=-80.1918&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1')
+  .then(r=>r.ok?r.json():null)
+  .then(d=>{if(d?.current&&d?.daily){wx={t:Math.round(d.current.temperature_2m),code:d.current.weather_code,max:Math.round(d.daily.temperature_2m_max[0]),min:Math.round(d.daily.temperature_2m_min[0])};updateLive()}})
+  .catch(()=>{});
+}
+</script>
+</body>
+</html>
