@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#160d24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Vice City · Roteiro Miami GTA VI (A–K)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,6 +39,10 @@ svg{display:block}
 .list{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-bottom:28px}
 .pt{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:16px 18px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px 14px;position:relative;transition:opacity .2s,border-color .2s}
 .pt:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
+.pt.next{border-color:var(--c);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent),var(--sh)}
+.next-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;background:linear-gradient(90deg,var(--c),#ff9d76);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.prog-wrap{height:5px;border-radius:999px;background:var(--soft);overflow:hidden;margin:-8px 0 14px}
+.prog-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--c),#ffaf7a,var(--c2));transition:width .3s ease}
 .pt.done{opacity:.55}
 .pt.done h2{text-decoration:line-through}
 .letter{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:"Bebas Neue","Plus Jakarta Sans",sans-serif;font-size:26px;letter-spacing:.03em;color:#fff;background:linear-gradient(150deg,#e85a8a,#ff9d76);box-shadow:0 4px 14px #e85a8a40}
@@ -60,10 +67,13 @@ svg{display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;font-weight:700;font-size:14.5px;line-height:1.25;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .btn.pri{background:linear-gradient(135deg,#e85a8a,#c44b85);border-color:transparent;color:#fff;box-shadow:0 4px 14px #e85a8a40}
 .btn svg{flex:none}
-.routes{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:18px;margin-bottom:24px;display:grid;gap:10px}
-.routes h3{margin:0;font-family:"Bebas Neue","Plus Jakarta Sans",sans-serif;font-size:24px;letter-spacing:.03em}
-.routes p{margin:0;font-size:14px;color:var(--mute)}
+.routes{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:12px 16px;margin-bottom:16px}
+.routes summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:"Bebas Neue","Plus Jakarta Sans",sans-serif;font-size:21px;letter-spacing:.03em;min-height:36px}
+.routes summary::-webkit-details-marker{display:none}
+.routes summary span{font-family:"Plus Jakarta Sans",sans-serif;font-size:12.5px;font-weight:700;color:var(--mute)}
+.routes-in{display:grid;gap:8px;margin-top:12px}
 .routes .btn{width:100%;border-radius:14px;justify-content:flex-start;text-align:left;padding:10px 14px;white-space:normal}
+.home-btn{width:100%;border-radius:16px;margin-bottom:18px;background:linear-gradient(135deg,#2bb5a8,#1e8e84);border-color:transparent;color:#fff;box-shadow:0 4px 16px #2bb5a833}
 .tips{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:18px;margin-bottom:40px;display:grid;gap:8px;font-size:14px;color:var(--mute)}
 .tips h3{margin:0;font-family:"Bebas Neue","Plus Jakarta Sans",sans-serif;font-size:22px;letter-spacing:.03em;color:var(--ink)}
 .tips ul{margin:0;padding-left:18px;display:grid;gap:6px}
@@ -112,8 +122,10 @@ svg{display:block}
 </div>
 <nav class="jump" aria-label="Atalho por ponto"><div class="jump-in" id="jump"></div></nav>
 <div class="wrap">
-  <section class="routes" id="routes"></section>
+  <div class="prog-wrap"><div class="prog-fill" id="progFill"></div></div>
+  <details class="routes" id="routes"></details>
   <main class="list" id="list"></main>
+  <a class="btn home-btn" href="https://www.google.com/maps/dir/?api=1&origin=Wynwood+Walls,+Miami,+FL&destination=Kissimmee,+FL&travelmode=driving" target="_blank" rel="noopener">🏠 Rota de volta para Kissimmee (Turnpike · ~3h30) ↗</a>
 
   <section class="tips">
     <h3>Dicas rápidas de carro &amp; pedágios em Miami</h3>
@@ -276,19 +288,22 @@ function updateLive(){
 }
 
 document.getElementById('jump').innerHTML=PTS.map(p=>`<a href="#pt-${p.id}">${p.id}</a>`).join('');
-document.getElementById('routes').innerHTML=`<h3>Trajeto completo de carro no Google Maps</h3><p>Dividido em 3 trechos para o app do celular aceitar todas as paradas na ordem exata (A–K):</p>`+
-  TRECHOS.map(t=>`<a class="btn" href="${esc(trechoUrl(t.pts))}" ${ext}>${NAV}<span><strong>${esc(t.title)}</strong><br><small style="color:var(--mute);font-weight:500">${esc(t.sub)}</small></span></a>`).join('');
+document.getElementById('routes').innerHTML=`<summary>🗺️ Trajeto completo A–K (3 trechos no Maps) <span>Toque para abrir ▾</span></summary><div class="routes-in">`+
+  TRECHOS.map(t=>`<a class="btn" href="${esc(trechoUrl(t.pts))}" ${ext}>${NAV}<span><strong>${esc(t.title)}</strong><br><small style="color:var(--mute);font-weight:500">${esc(t.sub)}</small></span></a>`).join('')+`</div>`;
 
 function render(){
   const vis=PTS.filter(p=>done[p.id]).length;
-  document.getElementById('prog').textContent=`${vis}/${PTS.length} concluídos`;
+  const pct=Math.round((vis/PTS.length)*100);
+  document.getElementById('prog').textContent=`${vis}/${PTS.length} (${pct}%)`;
+  document.getElementById('progFill').style.width=`${pct}%`;
+  const nextId=PTS.find(p=>!done[p.id])?.id;
   const items=PTS.filter(p=>!onlyTodo||!done[p.id]);
-  document.getElementById('list').innerHTML=items.length?items.map(p=>`<article id="pt-${p.id}" class="pt${done[p.id]?' done':''}">
+  document.getElementById('list').innerHTML=items.length?items.map(p=>`<article id="pt-${p.id}" class="pt${done[p.id]?' done':''}${p.id===nextId?' next':''}">
     <div class="letter">${p.id}</div>
     <div class="pt-head">
       <div>
         <h2>${esc(p.name)}</h2>
-        <div class="pt-meta"><span class="time">${esc(p.time)}</span><span>· ${esc(p.mode)}</span><span class="vice">🎮 ${esc(p.vice)}</span></div>
+        <div class="pt-meta">${p.id===nextId?'<span class="next-tag">▶ Próxima missão</span>':''}<span class="time">${esc(p.time)}</span><span>· ${esc(p.mode)}</span><span class="vice">🎮 ${esc(p.vice)}</span></div>
       </div>
       <label class="chk" title="Concluído"><input type="checkbox" data-id="${p.id}" ${done[p.id]?'checked':''}>${CHECK}</label>
     </div>
@@ -299,8 +314,9 @@ function render(){
       <div class="box cur"><b>✨ Curiosidade local &amp; Vice City</b>${esc(p.cur)}</div>
       <div class="acts">
         <a class="btn pri" href="${esc(rota(p.q))}" ${ext}>${NAV}Ir para Ponto ${p.id}</a>
-        ${p.parkQ?`<a class="btn" href="${esc(rota(p.parkQ))}" ${ext}>🅿️ Ir pro estacionamento</a>`:''}
-        <a class="btn" href="${esc(ver(p.q))}" ${ext}>${PIN}Ver no mapa</a>
+        ${p.parkQ?`<a class="btn" href="${esc(rota(p.parkQ))}" ${ext}>🅿️ Estacionamento</a>`:''}
+        <a class="btn" href="${esc(ver(p.q))}" ${ext}>${PIN}Mapa</a>
+        <button type="button" class="btn" data-share="${p.id}">📤 Enviar</button>
       </div>
     </div>
   </article>`).join(''):`<p style="text-align:center;color:var(--mute);padding:32px 0">Todos os 11 pontos de Miami já foram concluídos! 🎉</p>`;
@@ -310,6 +326,14 @@ document.getElementById('list').addEventListener('change',e=>{
   const id=e.target.dataset?.id;if(!id)return;
   if(e.target.checked)done[id]=1;else delete done[id];
   save();render();
+});
+document.getElementById('list').addEventListener('click',async e=>{
+  const btn=e.target.closest('[data-share]');if(!btn)return;
+  const p=byId[btn.dataset.share];if(!p)return;
+  const text=`Ponto ${p.id} (${p.time}): ${p.name} — ${p.vice}`;
+  const url=rota(p.q);
+  if(navigator.share){try{await navigator.share({title:text,text,url});return}catch(err){if(err?.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(`${text}\n${url}`);const old=btn.textContent;btn.textContent='✓ Copiado!';setTimeout(()=>btn.textContent=old,1800)}catch(err){}
 });
 document.getElementById('todoBtn').addEventListener('click',e=>{
   onlyTodo=!onlyTodo;
