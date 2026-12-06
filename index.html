@@ -49,7 +49,7 @@ main{padding:24px 0 64px}
 .sec h2{margin:0;font-size:clamp(24px,3vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .sec .dot{width:14px;height:14px;border-radius:50%;background:linear-gradient(150deg,var(--c2),var(--c))}
 .sec a,.sec p{color:var(--mute);font-size:15px;font-weight:700;margin:0}
-.sec a{margin-left:auto}
+.sec a{margin-left:auto;white-space:nowrap}
 .sec p{flex-basis:100%;font-weight:500}
 .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;align-items:start}
 .day{background:var(--card);border-radius:20px;box-shadow:var(--sh);overflow:hidden}
@@ -60,7 +60,7 @@ main{padding:24px 0 64px}
 .day header small{display:block;color:var(--mute);font-size:13px;font-weight:600}
 .stops{list-style:none;margin:0;padding:0 10px 6px}
 .stops li{position:relative}
-.stops li:not(:last-child)::after{content:"";position:absolute;left:23px;top:40px;bottom:-8px;width:2px;background:color-mix(in srgb,var(--c) 35%,transparent)}
+.stops li:not(:last-child)::after{content:"";position:absolute;left:21px;top:38px;bottom:-10px;width:2px;background:color-mix(in srgb,var(--c) 35%,transparent)}
 .stop{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 8px;border-radius:12px}
 .stop:hover{background:var(--soft)}
 .stop.plain:hover{background:none}
@@ -73,15 +73,16 @@ main{padding:24px 0 64px}
 .ny .stop .t{color:light-dark(#9a7400,var(--ny))}
 .stop svg{color:var(--mute)}
 .tip{margin:4px 18px 0;padding:10px 12px;background:var(--soft);border-radius:12px;font-size:14px;color:var(--mute);display:flex;gap:8px}
-.day footer{padding:12px 18px 18px;display:flex;gap:8px;flex-wrap:wrap}
+.day footer{padding:12px 18px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;font-weight:700;font-size:14.5px;line-height:1.25;text-align:center;border:1px solid var(--line);background:var(--card);max-width:100%;cursor:pointer;color:var(--ink)}
 .btn svg{flex:none}
 .btn.pri{background:var(--c);border-color:transparent;color:#fff}
-.btn.wide{flex:1 1 100%;justify-content:flex-start;text-align:left}
+.btn.wide{width:100%;border-radius:14px;padding:10px 14px;justify-content:flex-start;text-align:left;white-space:normal;overflow-wrap:anywhere}
 .day footer .btn.wide:only-child{justify-content:center;text-align:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
 .zone{margin-bottom:8px}
 .zone .walk{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}
+.zone .walk .btn{border-radius:14px;padding:10px 14px;justify-content:flex-start;text-align:left;white-space:normal;overflow-wrap:anywhere}
 .pl{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:14px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-content:start;transition:opacity .2s}
 .ic{grid-row:span 2;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
 .ny .ic{color:light-dark(#9a7400,var(--ny))}
